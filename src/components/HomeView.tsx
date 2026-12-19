@@ -205,12 +205,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
           className="theme-glass px-4 py-3.5 flex flex-wrap items-center justify-between gap-3"
           style={{ borderRadius: 'var(--radius-lg)' }}
         >
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="relative w-11 h-11 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="relative w-14 h-14 flex items-center justify-center shrink-0">
               <span
                 className="namaste-halo absolute inset-0 rounded-full"
                 style={{
-                  background: 'radial-gradient(circle, rgba(255,153,51,0.35) 0%, rgba(19,136,8,0.18) 70%, transparent 100%)',
+                  background: 'radial-gradient(circle, rgba(255,153,51,0.38) 0%, rgba(19,136,8,0.2) 65%, transparent 100%)',
                 }}
                 aria-hidden="true"
               />
@@ -222,28 +222,33 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   boxShadow: 'var(--shadow-sm)',
                   color: 'var(--accent-primary)',
                 }}
-                className="relative w-10 h-10 border flex items-center justify-center"
+                className="relative w-13 h-13 border flex items-center justify-center"
               >
-                <svg
-                  viewBox="0 0 32 32"
-                  className="w-6 h-6 namaste-hands"
-                  fill="none"
-                  aria-hidden="true"
-                >
+                <svg viewBox="0 0 96 96" className="w-10 h-10" fill="none" aria-hidden="true">
+                  <g className="namaste-rays">
+                    <path d="M48 10v10" stroke="#FF9933" strokeWidth="3.5" strokeLinecap="round" />
+                    <path d="M26 19l6 8" stroke="#FF9933" strokeWidth="3" strokeLinecap="round" />
+                    <path d="M70 19l-6 8" stroke="#138808" strokeWidth="3" strokeLinecap="round" />
+                    <path d="M16 34l9 4" stroke="#FF9933" strokeWidth="2.6" strokeLinecap="round" />
+                    <path d="M80 34l-9 4" stroke="#138808" strokeWidth="2.6" strokeLinecap="round" />
+                  </g>
                   <path
-                    d="M16 5v6M10.5 7.5l2.5 3.5M21.5 7.5L19 11"
-                    stroke="#FF9933"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M16 12.5c-1.1 0-2 .9-2 2v7.2l-3.4-2.2a1.6 1.6 0 0 0-2.1.4 1.6 1.6 0 0 0 .3 2.2l5.6 4.4c.5.4 1.1.5 1.6.5s1.1-.1 1.6-.5l5.6-4.4a1.6 1.6 0 0 0 .3-2.2 1.6 1.6 0 0 0-2.1-.4L18 21.7v-7.2c0-1.1-.9-2-2-2Z"
-                    fill="currentColor"
-                    fillOpacity="0.18"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
+                    className="namaste-left"
+                    d="M47 28c-2.6 0-4.5 2-4.5 4.6v25.6l-9.2-6c-2-1.3-4.6-.8-5.9 1.1-1.3 1.9-.9 4.5.9 5.9l15.4 12.1c1 .8 2.1 1.2 3.3 1.2V28Z"
+                    fill="var(--accent-soft)"
+                    stroke="var(--accent-primary)"
+                    strokeWidth="2.6"
                     strokeLinejoin="round"
                   />
+                  <path
+                    className="namaste-right"
+                    d="M49 28c2.6 0 4.5 2 4.5 4.6v25.6l9.2-6c2-1.3 4.6-.8 5.9 1.1 1.3 1.9.9 4.5-.9 5.9L52.3 71.3c-1 .8-2.1 1.2-3.3 1.2V28Z"
+                    fill="var(--accent-soft)"
+                    stroke="var(--accent-primary)"
+                    strokeWidth="2.6"
+                    strokeLinejoin="round"
+                  />
+                  <rect x="36" y="74" width="24" height="6" rx="3" fill="#FF9933" opacity="0.95" />
                 </svg>
               </span>
             </div>
@@ -251,7 +256,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="text-lg sm:text-xl font-bold leading-tight truncate" style={{ color: 'var(--text-primary)' }}>
-                  {firstName ? `Namaste, ${firstName}` : `Namaste · ${t('app.name')}`}
+                  {firstName ? `नमस्ते · Namaste, ${firstName}` : `नमस्ते · Namaste`}
                 </h1>
                 <span
                   style={{

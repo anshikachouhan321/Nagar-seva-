@@ -561,36 +561,34 @@ html.dark .chakra-watermark {
 }
 
 @keyframes ns-hand-join-left {
-  0% { transform: translateX(-16px) rotate(-14deg); opacity: 0.2; }
-  45% { transform: translateX(0px) rotate(0deg); opacity: 1; }
-  75% { transform: translateX(0px) scale(1.04) translateY(-2px); opacity: 1; }
-  100% { transform: translateX(0px) scale(1) translateY(0); opacity: 1; }
+  0%, 10% { transform: translateX(-10px) rotate(-10deg); opacity: 0.55; }
+  45%, 75% { transform: translateX(0px) rotate(0deg) translateY(-1px); opacity: 1; }
+  100% { transform: translateX(-10px) rotate(-10deg); opacity: 0.55; }
 }
 
 @keyframes ns-hand-join-right {
-  0% { transform: translateX(16px) rotate(14deg); opacity: 0.2; }
-  45% { transform: translateX(0px) rotate(0deg); opacity: 1; }
-  75% { transform: translateX(0px) scale(1.04) translateY(-2px); opacity: 1; }
-  100% { transform: translateX(0px) scale(1) translateY(0); opacity: 1; }
+  0%, 10% { transform: translateX(10px) rotate(10deg); opacity: 0.55; }
+  45%, 75% { transform: translateX(0px) rotate(0deg) translateY(-1px); opacity: 1; }
+  100% { transform: translateX(10px) rotate(10deg); opacity: 0.55; }
 }
 
 @keyframes ns-rays-bloom {
-  0% { transform: scale(0.5); opacity: 0; }
-  45% { transform: scale(1.1); opacity: 0.95; }
-  100% { transform: scale(1); opacity: 0.85; }
+  0%, 15% { transform: scale(0.65); opacity: 0.15; }
+  50%, 75% { transform: scale(1.08); opacity: 0.95; }
+  100% { transform: scale(0.65); opacity: 0.15; }
 }
 
 .namaste-left {
   transform-origin: 50% 80%;
-  animation: ns-hand-join-left 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ns-hand-join-left 3.4s ease-in-out infinite;
 }
 
 .namaste-right {
   transform-origin: 50% 80%;
-  animation: ns-hand-join-right 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ns-hand-join-right 3.4s ease-in-out infinite;
 }
 
 .namaste-rays {
   transform-origin: center;
-  animation: ns-rays-bloom 1.5s ease-out forwards;
+  animation: ns-rays-bloom 3.4s ease-in-out infinite;
 }

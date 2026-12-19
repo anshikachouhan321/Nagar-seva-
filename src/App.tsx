@@ -40,7 +40,6 @@ import { ProfileAndGamificationView } from './components/ProfileAndGamificationV
 import { SosDrawer } from './components/SosDrawer';
 import { AiAssistantDrawer } from './components/AiAssistantDrawer';
 import { ApkInstallModal } from './components/ApkInstallModal';
-import { NamasteIntro } from './components/NamasteIntro';
 import { ThemeStudioModal } from './components/ThemeStudioModal';
 import { ThemeProvider, useTheme } from './lib/theme';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
@@ -797,7 +796,6 @@ export default function App() {
   return (
     <ThemeProvider>
       <I18nProvider>
-        <NamasteIntro />
         <ShellInner />
       </I18nProvider>
     </ThemeProvider>
