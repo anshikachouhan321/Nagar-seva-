@@ -3,8 +3,11 @@ import {
   Camera,
   CheckCircle2,
   GitMerge,
+  Mail,
+  MessageSquare,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
   Upload,
   UserCheck,
   Wrench,
@@ -63,6 +66,22 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
   const [newTankerReg, setNewTankerReg] = useState('');
   const [newTankerDriver, setNewTankerDriver] = useState('');
   const [newTankerPhone, setNewTankerPhone] = useState('');
+  const [dispatchLogs, setDispatchLogs] = useState<{
+    emails: Array<{
+      id: string;
+      recipient_email: string;
+      subject: string;
+      ai_brief?: string | null;
+      ai_provider?: string;
+      status: string;
+      related_ticket_id?: string | null;
+      created_at: string;
+    }>;
+    sms: Array<{ id: string; phone: string; body: string; status: string; created_at: string }>;
+    hasLiveGmail: boolean;
+    hasLiveGemini: boolean;
+  } | null>(null);
+  const [testingDispatch, setTestingDispatch] = useState(false);
   const [jobsList, setJobsList] = useState<string[]>([]);
   const [jobRuns, setJobRuns] = useState<Array<{ id: string; job_name: string; status: string; items_processed: number; started_at: string }>>([]);
 
@@ -137,7 +156,24 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
           .catch(() => {});
       }
     }
+    apiFetch<NonNullable<typeof dispatchLogs>>('/notifications/dispatch-logs')
+      .then(setDispatchLogs)
+      .catch(() => {});
   }, [user, isApprovedStaff, selectedTask, roleTargetUserId]);
+
+  const handleTestDispatch = async () => {
+    setTestingDispatch(true);
+    try {
+      await apiFetch('/notifications/test-dispatch', { method: 'POST', body: JSON.stringify({}) });
+      const fresh = await apiFetch<NonNullable<typeof dispatchLogs>>('/notifications/dispatch-logs');
+      setDispatchLogs(fresh);
+      onNotify('AI-drafted Gmail + Mobile SMS notification dispatched!');
+    } catch (e) {
+      onNotify(e instanceof Error ? e.message : t('common.error_generic'));
+    } finally {
+      setTestingDispatch(false);
+    }
+  };
 
   useEffect(() => {
     loadData();
@@ -316,6 +352,91 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
             </button>
           );
         })}
+      </div>
+
+      {/* AI Smart Dispatch: Worker Gmail + Registered Mobile SMS */}
+      <div className="theme-card p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[var(--accent-primary)]" />
+            <div>
+              <div className="text-sm font-bold text-[var(--text-primary)]">
+                AI Smart Dispatch · Worker Gmail &amp; Registered Mobile SMS
+              </div>
+              <div className="text-[11px] text-[var(--text-muted)]">
+                Auto-triggers on ticket assignment &amp; status updates
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+              {dispatchLogs?.hasLiveGemini ? 'Gemini AI Live' : 'AI Smart Triage'}
+            </span>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--status-info-bg)] text-[var(--status-info)]">
+              {dispatchLogs?.hasLiveGmail ? 'Gmail SMTP Live' : 'Gmail Sandbox'}
+            </span>
+            <button
+              type="button"
+              disabled={testingDispatch}
+              onClick={handleTestDispatch}
+              className="min-h-8 px-3 rounded-lg bg-[var(--accent-primary)] text-[var(--text-on-accent)] text-xs font-semibold cursor-pointer disabled:opacity-60"
+            >
+              {testingDispatch ? 'Sending...' : 'Send AI Gmail + SMS Test'}
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] p-3 space-y-2 max-h-52 overflow-y-auto panel-scroll">
+            <div className="flex items-center gap-1.5 font-bold text-[var(--text-primary)]">
+              <Mail className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+              <span>Worker Gmail Notifications ({dispatchLogs?.emails?.length || 0})</span>
+            </div>
+            {(dispatchLogs?.emails || []).slice(0, 4).map((em) => (
+              <div key={em.id} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-1)] p-2.5 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold truncate text-[var(--text-primary)]">{em.recipient_email}</span>
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[var(--status-success-bg)] text-[var(--status-success)]">
+                    {em.status}
+                  </span>
+                </div>
+                <div className="font-medium text-[var(--text-secondary)] truncate">{em.subject}</div>
+                {em.ai_brief && (
+                  <div className="text-[11px] text-[var(--text-muted)] whitespace-pre-line border-t border-[var(--border-subtle)] pt-1">
+                    <span className="inline-block mr-1.5 px-1.5 py-0.2 rounded text-[9px] font-bold uppercase bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+                      {em.ai_provider === 'gemini' ? 'Gemini AI Brief' : 'Smart Brief'}
+                    </span>
+                    {em.ai_brief}
+                  </div>
+                )}
+              </div>
+            ))}
+            {(!dispatchLogs?.emails || dispatchLogs.emails.length === 0) && (
+              <div className="text-[var(--text-muted)]">No worker Gmail dispatches yet — click Test above or assign a ticket.</div>
+            )}
+          </div>
+
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] p-3 space-y-2 max-h-52 overflow-y-auto panel-scroll">
+            <div className="flex items-center gap-1.5 font-bold text-[var(--text-primary)]">
+              <MessageSquare className="w-3.5 h-3.5 text-[var(--status-info)]" />
+              <span>Registered Mobile SMS Log ({dispatchLogs?.sms?.length || 0})</span>
+            </div>
+            {(dispatchLogs?.sms || []).slice(0, 4).map((sm) => (
+              <div key={sm.id} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-1)] p-2.5 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-tabular font-semibold text-[var(--text-primary)]">{sm.phone}</span>
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[var(--status-info-bg)] text-[var(--status-info)]">
+                    {sm.status}
+                  </span>
+                </div>
+                <div className="text-[11px] text-[var(--text-secondary)]">{sm.body}</div>
+              </div>
+            ))}
+            {(!dispatchLogs?.sms || dispatchLogs.sms.length === 0) && (
+              <div className="text-[var(--text-muted)]">No SMS messages logged yet.</div>
+            )}
+          </div>
+        </div>
       </div>
 
       {subTab === 'worker' && (

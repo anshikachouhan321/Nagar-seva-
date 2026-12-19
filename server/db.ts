@@ -487,6 +487,22 @@ function initSchema(db: DatabaseSync): void {
       created_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS email_logs (
+      id TEXT PRIMARY KEY,
+      recipient_user_id TEXT,
+      recipient_email TEXT NOT NULL,
+      subject TEXT NOT NULL,
+      body TEXT NOT NULL,
+      ai_brief TEXT,
+      ai_provider TEXT NOT NULL DEFAULT 'fallback',
+      provider TEXT NOT NULL DEFAULT 'gmail_sandbox',
+      status TEXT NOT NULL DEFAULT 'queued',
+      provider_message_id TEXT,
+      error_message TEXT,
+      related_ticket_id TEXT,
+      created_at TEXT NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS audit_logs (
       id TEXT PRIMARY KEY,
       actor_id TEXT,

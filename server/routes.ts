@@ -57,6 +57,8 @@ import { renderSmsTemplate } from './locales/smsTemplates';
 import { authorizeWsChannel, issueWsTicket, type WsChannelType } from './ws';
 import { createPresignedUploadTarget, persistMediaObject, validateComplaintImages, validateVoiceNote } from './adapters/storageAdapter';
 import { ALL_JOB_NAMES, runNamedJob, type JobName } from './jobs/scheduler';
+import { dispatchWorkerAssignmentNotifications, hasGmailCredentials } from './adapters/emailAdapter';
+import { hasLiveGeminiCredentials } from './adapters/llmAdapter';
 
 export interface AuthedUser {
   id: string;
@@ -1798,6 +1800,21 @@ export function createApiRouter(broadcast: WsBroadcaster, onSessionRevoked?: () 
       dltTemplateId: tpl.dltTemplateId,
     });
 
+    if (worker) {
+      const createdRec = created as Record<string, unknown> | undefined;
+      void dispatchWorkerAssignmentNotifications({
+        workerId: worker.id,
+        ticketId,
+        title: title.trim(),
+        description: description.trim(),
+        categoryName: String(createdRec?.category_id || cat.id),
+        wardName: ward.name,
+        address: address || null,
+        slaHours: cat.default_sla_hours,
+        priorityBand: String(createdRec?.priority_band || 'medium'),
+      });
+    }
+
     broadcast(`ticket:${id}`, { type: 'complaint_created', complaint: created });
     res.status(201).json({ complaint: created });
   });
@@ -2032,6 +2049,18 @@ export function createApiRouter(broadcast: WsBroadcaster, onSessionRevoked?: () 
       syncMergedChildren(db, complaintId, 'citizen_verification', now, broadcast);
     });
 
+    const citizen = db
+      .prepare('SELECT phone, preferred_lang FROM users WHERE id = ?')
+      .get(String(cmp.citizen_id)) as { phone: string; preferred_lang: string | null } | undefined;
+    if (citizen?.phone) {
+      void sendSmsAsync({
+        phone: citizen.phone,
+        body: `NagarSeva [${cmp.ticket_id}] Work completed with geotagged proof. Open app to verify & rate.`,
+        lang: (citizen.preferred_lang || 'en') as SupportedLang,
+        dltTemplateId: 'DLT-NS-VER-01',
+      });
+    }
+
     broadcast(`ticket:${complaintId}`, { type: 'proof_uploaded', status: 'citizen_verification' });
     res.json({ ok: true, proofId, distanceMeters: validation.distanceMeters, status: 'citizen_verification', aiAdvisory: visionCheck });
   }));
@@ -2166,6 +2195,31 @@ export function createApiRouter(broadcast: WsBroadcaster, onSessionRevoked?: () 
         );
       }
     });
+    if (workerId) {
+      const assignedCmp = db
+        .prepare(
+          `SELECT c.ticket_id, c.title, c.description, c.address, c.sla_hours, c.priority_band,
+                  cat.name_en as category_name, COALESCE(w.name, 'Indore Ward') as ward_name
+           FROM complaints c
+           LEFT JOIN categories cat ON cat.id = c.category_id
+           LEFT JOIN wards w ON w.id = c.ward_id
+           WHERE c.id = ?`
+        )
+        .get(complaintId) as Record<string, unknown> | undefined;
+      if (assignedCmp) {
+        void dispatchWorkerAssignmentNotifications({
+          workerId,
+          ticketId: String(assignedCmp.ticket_id),
+          title: String(assignedCmp.title),
+          description: String(assignedCmp.description || ''),
+          categoryName: String(assignedCmp.category_name || 'Civic'),
+          wardName: String(assignedCmp.ward_name || 'Ward'),
+          address: assignedCmp.address ? String(assignedCmp.address) : null,
+          slaHours: Number(assignedCmp.sla_hours || 24),
+          priorityBand: String(assignedCmp.priority_band || 'medium'),
+        });
+      }
+    }
     res.json({ updated: true });
   });
 
@@ -3413,6 +3467,60 @@ export function createApiRouter(broadcast: WsBroadcaster, onSessionRevoked?: () 
     db.prepare('UPDATE notifications SET is_read = 1 WHERE user_id = ?').run(req.user!.id);
     res.json({ ok: true });
   });
+
+  router.get('/notifications/dispatch-logs', requireAuth, (req, res) => {
+    const db = getDb();
+    const isAdmin = ['admin', 'super_admin', 'dept_officer'].includes(req.user!.role);
+    const emails = isAdmin
+      ? db.prepare('SELECT * FROM email_logs ORDER BY created_at DESC LIMIT 25').all()
+      : db.prepare('SELECT * FROM email_logs WHERE recipient_user_id = ? ORDER BY created_at DESC LIMIT 25').all(req.user!.id);
+    const sms = isAdmin
+      ? db.prepare('SELECT * FROM sms_logs ORDER BY created_at DESC LIMIT 25').all()
+      : db.prepare('SELECT * FROM sms_logs WHERE phone = ? ORDER BY created_at DESC LIMIT 25').all(req.user!.phone);
+    res.json({
+      emails,
+      sms,
+      hasLiveGmail: hasGmailCredentials(),
+      hasLiveGemini: hasLiveGeminiCredentials(),
+    });
+  });
+
+  router.post('/notifications/test-dispatch', requireRole('worker', 'dept_officer', 'admin', 'super_admin'), asyncHandler(async (req, res) => {
+    const db = getDb();
+    const body = req.body as { workerId?: string; ticketId?: string };
+    const targetWorker = body.workerId
+      ? (db.prepare("SELECT id FROM users WHERE id = ? AND role = 'worker'").get(body.workerId) as { id: string } | undefined)
+      : req.user!.role === 'worker'
+        ? { id: req.user!.id }
+        : (db.prepare("SELECT id FROM users WHERE role = 'worker' ORDER BY created_at ASC LIMIT 1").get() as { id: string } | undefined);
+
+    if (!targetWorker) return res.status(404).json({ error: 'worker_not_found' });
+
+    const sampleCmp = db
+      .prepare(
+        `SELECT c.ticket_id, c.title, c.description, c.address, c.sla_hours, c.priority_band,
+                cat.name_en as category_name, COALESCE(w.name, 'Ward 12') as ward_name
+         FROM complaints c
+         LEFT JOIN categories cat ON cat.id = c.category_id
+         LEFT JOIN wards w ON w.id = c.ward_id
+         ORDER BY c.created_at DESC LIMIT 1`
+      )
+      .get() as Record<string, unknown> | undefined;
+
+    const result = await dispatchWorkerAssignmentNotifications({
+      workerId: targetWorker.id,
+      ticketId: body.ticketId || String(sampleCmp?.ticket_id || 'NS-IND-2612-DEMO01'),
+      title: String(sampleCmp?.title || 'Pothole & Drainage Inspection'),
+      description: String(sampleCmp?.description || 'Priority civic repair assigned via AI Dispatch Copilot.'),
+      categoryName: String(sampleCmp?.category_name || 'Roads & Streetlights'),
+      wardName: String(sampleCmp?.ward_name || 'Ward 12 · Rajwada'),
+      address: sampleCmp?.address ? String(sampleCmp.address) : 'Rajwada Square, Indore',
+      slaHours: Number(sampleCmp?.sla_hours || 24),
+      priorityBand: String(sampleCmp?.priority_band || 'high'),
+    });
+
+    res.json({ ok: true, result });
+  }));
 
   return router;
 }
