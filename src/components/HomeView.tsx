@@ -197,80 +197,112 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-20 lg:pb-8 animate-fade-up snap-y snap-proximity">
       {/* ============================================================
-          STAGE 1: INITIAL FOCUS — GREETING + BOLD WEATHER & AQI HERO
+          STAGE 1: INITIAL FOCUS — NAMASTE GREETING, BOLD AQI & TOP 3 ACTIONS
          ============================================================ */}
       <section className="snap-start space-y-4">
-        <div className="flex items-center justify-between gap-3 px-1">
+        {/* Animated Namaste Greeting Header */}
+        <div
+          className="theme-glass px-4 py-3.5 flex flex-wrap items-center justify-between gap-3"
+          style={{ borderRadius: 'var(--radius-lg)' }}
+        >
           <div className="flex items-center gap-3 min-w-0">
-            <span
-              style={{
-                color: 'var(--accent-primary)',
-                backgroundColor: 'var(--surface-1)',
-                borderColor: 'var(--border-subtle)',
-                borderRadius: 'var(--radius-md)',
-                boxShadow: 'var(--shadow-sm)',
-              }}
-              className="w-10 h-10 border flex items-center justify-center shrink-0"
-            >
-              <CivicWheelMark size={22} />
-            </span>
+            <div className="relative w-11 h-11 flex items-center justify-center shrink-0">
+              <span
+                className="namaste-halo absolute inset-0 rounded-full"
+                style={{
+                  background: 'radial-gradient(circle, rgba(255,153,51,0.35) 0%, rgba(19,136,8,0.18) 70%, transparent 100%)',
+                }}
+                aria-hidden="true"
+              />
+              <span
+                style={{
+                  backgroundColor: 'var(--surface-1)',
+                  borderColor: 'var(--border-subtle)',
+                  borderRadius: 'var(--radius-md)',
+                  boxShadow: 'var(--shadow-sm)',
+                  color: 'var(--accent-primary)',
+                }}
+                className="relative w-10 h-10 border flex items-center justify-center"
+              >
+                <svg
+                  viewBox="0 0 32 32"
+                  className="w-6 h-6 namaste-hands"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 5v6M10.5 7.5l2.5 3.5M21.5 7.5L19 11"
+                    stroke="#FF9933"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M16 12.5c-1.1 0-2 .9-2 2v7.2l-3.4-2.2a1.6 1.6 0 0 0-2.1.4 1.6 1.6 0 0 0 .3 2.2l5.6 4.4c.5.4 1.1.5 1.6.5s1.1-.1 1.6-.5l5.6-4.4a1.6 1.6 0 0 0 .3-2.2 1.6 1.6 0 0 0-2.1-.4L18 21.7v-7.2c0-1.1-.9-2-2-2Z"
+                    fill="currentColor"
+                    fillOpacity="0.18"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+
             <div className="min-w-0">
-              <h1 className="text-lg sm:text-xl font-bold leading-tight truncate" style={{ color: 'var(--text-primary)' }}>
-                {firstName ? `Welcome, ${firstName}` : t('app.name')}
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="text-lg sm:text-xl font-bold leading-tight truncate" style={{ color: 'var(--text-primary)' }}>
+                  {firstName ? `Namaste, ${firstName}` : `Namaste · ${t('app.name')}`}
+                </h1>
+                <span
+                  style={{
+                    backgroundColor: 'var(--status-success-bg)',
+                    color: 'var(--status-success)',
+                  }}
+                  className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide"
+                >
+                  <span style={{ backgroundColor: 'var(--status-success)' }} className="w-1.5 h-1.5 rounded-full live-dot" />
+                  Live
+                </span>
+              </div>
               <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
-                {weatherRegion} · Madhya Pradesh
+                {weatherRegion} · Civic Services &amp; Water Crisis Desk
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span
-              style={{
-                backgroundColor: 'var(--status-success-bg)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--status-success)',
-              }}
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold"
-            >
-              <span style={{ backgroundColor: 'var(--status-success)' }} className="w-2 h-2 rounded-full live-dot" />
-              <span>Live</span>
-            </span>
-            <select
-              value={weatherRegion}
-              onChange={(e) => setWeatherRegion(e.target.value)}
-              aria-label="City or Ward"
-              style={{
-                backgroundColor: 'var(--surface-1)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-primary)',
-                borderRadius: 'var(--radius-sm)',
-              }}
-              className="min-h-9 px-2.5 border text-xs font-semibold cursor-pointer"
-            >
-              {WEATHER_REGIONS.map((r) => (
-                <option key={r.label} value={r.label}>
-                  {r.label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <select
+            value={weatherRegion}
+            onChange={(e) => setWeatherRegion(e.target.value)}
+            aria-label="City or Ward"
+            style={{
+              backgroundColor: 'var(--surface-1)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-primary)',
+              borderRadius: 'var(--radius-sm)',
+            }}
+            className="min-h-9 px-2.5 border text-xs font-semibold cursor-pointer"
+          >
+            {WEATHER_REGIONS.map((r) => (
+              <option key={r.label} value={r.label}>
+                {r.label}
+              </option>
+            ))}
+          </select>
         </div>
 
-        {/* Bold Full-Attention Weather & AQI Hero */}
+        {/* Bold Compact AQI + Weather Strip */}
         <div
           className="relative theme-glass overflow-hidden"
           style={{ borderRadius: 'var(--radius-lg)' }}
         >
           <div className="h-1.5 w-full tricolor-bar relative z-10" aria-hidden="true" />
-          {/* Seasonal / Weather Particle Layer */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            {Array.from({ length: 12 }).map((_, i) => (
+            {Array.from({ length: 10 }).map((_, i) => (
               <span
                 key={i}
                 className={wxParticleClass}
                 style={{
-                  left: `${(i * 8.5 + 4) % 94}%`,
+                  left: `${(i * 9.5 + 4) % 94}%`,
                   animationDelay: `${(i % 5) * 0.45}s`,
                 }}
               />
@@ -278,121 +310,41 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           {weatherLoading && !weather ? (
-            <div className="p-6 space-y-4">
-              <div className="h-14 w-1/2 animate-pulse" style={{ backgroundColor: 'var(--surface-2)', borderRadius: 'var(--radius-sm)' }} />
-              <div className="h-20 w-full animate-pulse" style={{ backgroundColor: 'var(--surface-2)', borderRadius: 'var(--radius-sm)' }} />
+            <div className="p-5">
+              <div className="h-12 w-2/3 animate-pulse" style={{ backgroundColor: 'var(--surface-2)', borderRadius: 'var(--radius-sm)' }} />
             </div>
           ) : weather ? (
-            <div className="relative z-10 p-5 sm:p-6 space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="relative z-10 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="text-4xl sm:text-5xl font-extrabold tabular-nums leading-none tracking-tight" style={{ color: 'var(--text-primary)' }}>
+                  {weather.temperatureC}°C
+                </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--accent-primary)' }}>
-                    Live Environment &amp; Air Quality
+                  <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent-primary)' }}>
+                    Live Air &amp; Weather
                   </div>
-                  <div className="flex items-baseline gap-3">
-                    <div className="text-5xl sm:text-6xl font-extrabold tabular-nums leading-none tracking-tight" style={{ color: 'var(--text-primary)' }}>
-                      {weather.temperatureC}°C
-                    </div>
-                    <div className="text-xs sm:text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
-                      Feels like {weather.feelsLikeC}°C · {weather.source}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:items-end gap-1.5">
-                  <span
-                    style={{ backgroundColor: aqiInfo.bg, color: '#ffffff' }}
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-bold shadow-sm self-start sm:self-end"
-                  >
-                    <Wind className="w-4 h-4" />
-                    <span className="tabular-nums">AQI {weather.aqi}</span>
-                    <span>· {aqiInfo.label}</span>
-                  </span>
-                  <div className="text-xs font-medium max-w-xs sm:text-right" style={{ color: 'var(--text-secondary)' }}>
-                    {aqiInfo.tip}
+                  <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                    Feels like {weather.feelsLikeC}°C · {weather.humidityPct}% humidity
                   </div>
                 </div>
               </div>
 
-              {/* 5-Day Forecast Row */}
-              <div className="grid grid-cols-5 gap-2">
-                {(weather.forecast || []).slice(0, 5).map((d, idx) => (
-                  <div
-                    key={d.day}
-                    className="px-2 py-2.5 text-center border transition-colors"
-                    style={{
-                      borderRadius: 'var(--radius-sm)',
-                      backgroundColor: idx === 0 ? 'var(--accent-soft)' : 'var(--surface-2)',
-                      borderColor: idx === 0 ? 'var(--accent-primary)' : 'var(--border-subtle)',
-                    }}
-                  >
-                    <div className="text-[11px] font-bold" style={{ color: idx === 0 ? 'var(--accent-primary)' : 'var(--text-secondary)' }}>
-                      {idx === 0 ? 'Today' : d.day}
-                    </div>
-                    <div className="my-1.5 flex justify-center">
-                      {d.rainPct >= 40 ? (
-                        <CloudRain className="w-4 h-4" style={{ color: 'var(--status-info)' }} />
-                      ) : (
-                        <Sun className="w-4 h-4" style={{ color: 'var(--status-warning)' }} />
-                      )}
-                    </div>
-                    <div className="text-xs font-bold tabular-nums" style={{ color: 'var(--text-primary)' }}>
-                      {d.maxC}° <span style={{ color: 'var(--text-muted)' }}>{d.minC}°</span>
-                    </div>
-                    <div className="mt-1.5 h-1 w-full rounded-full overflow-hidden" style={{ backgroundColor: 'var(--border-subtle)' }}>
-                      <div className="h-full" style={{ width: `${Math.min(100, d.rainPct)}%`, backgroundColor: 'var(--accent-primary)' }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Details + Season Effect Cycler */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setWeatherDetails((v) => !v)}
-                  style={{ color: 'var(--accent-primary)' }}
-                  className="text-xs font-semibold hover:underline inline-flex items-center gap-1 cursor-pointer"
+              <div className="flex flex-col sm:items-end gap-1">
+                <span
+                  style={{ backgroundColor: aqiInfo.bg, color: '#ffffff' }}
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-bold shadow-sm self-start sm:self-end"
                 >
-                  <span>Atmospheric Details</span>
-                  {weatherDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const order: Array<'auto' | 'snow' | 'fire' | 'rain' | 'leaf'> = ['auto', 'snow', 'fire', 'rain', 'leaf'];
-                    setWxOverride((prev) => order[(order.indexOf(prev) + 1) % order.length]);
-                  }}
-                  style={{
-                    backgroundColor: 'var(--surface-2)',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--text-secondary)',
-                    borderRadius: 'var(--radius-pill)',
-                  }}
-                  className="text-[11px] font-semibold px-3 py-1 border cursor-pointer"
-                >
-                  Effect: {wxOverride === 'auto' ? `Auto (${wxMood})` : wxMood}
-                </button>
-              </div>
-
-              {weatherDetails && (
-                <div
-                  className="text-xs font-semibold tabular-nums flex flex-wrap items-center gap-4 px-3 py-2 border"
-                  style={{
-                    backgroundColor: 'var(--surface-2)',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--text-primary)',
-                    borderRadius: 'var(--radius-sm)',
-                  }}
-                >
-                  <span>Humidity {weather.humidityPct}%</span>
-                  <span>Wind {weather.windKph} km/h</span>
-                  <span>Rain Chance {weather.rainChancePct}%</span>
+                  <Wind className="w-4 h-4" />
+                  <span className="tabular-nums">AQI {weather.aqi}</span>
+                  <span>· {aqiInfo.label}</span>
+                </span>
+                <div className="text-xs font-medium sm:text-right" style={{ color: 'var(--text-secondary)' }}>
+                  {aqiInfo.tip}
                 </div>
-              )}
+              </div>
             </div>
           ) : (
-            <div className="p-5 text-xs" style={{ color: 'var(--text-muted)' }}>
+            <div className="p-4 text-xs" style={{ color: 'var(--text-muted)' }}>
               Weather offline — showing cached baseline
             </div>
           )}
@@ -404,7 +356,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 backgroundColor: 'var(--status-warning-bg)',
                 color: 'var(--status-warning)',
               }}
-              className="px-5 py-2.5 flex items-center gap-2 text-xs font-semibold relative z-10"
+              className="px-5 py-2 flex items-center gap-2 text-xs font-semibold relative z-10"
             >
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span className="truncate">{warningText}</span>
@@ -412,59 +364,254 @@ export const HomeView: React.FC<HomeViewProps> = ({
           )}
         </div>
 
-        {/* Scroll Cue to Next Feature */}
+        {/* 3 Bold, Highlighted Primary Actions: File Complaint · Order Water Tanker · Track Ticket */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+          {/* 1. FILE COMPLAINT (Bold Primary CTA) */}
+          <button
+            type="button"
+            onClick={() => onNavigate('file')}
+            style={{
+              background: 'var(--accent-gradient)',
+              color: 'var(--text-on-accent)',
+              borderRadius: 'var(--radius-lg)',
+              boxShadow: 'var(--accent-glow)',
+            }}
+            className="md:col-span-6 p-5 text-left flex items-center justify-between gap-4 cursor-pointer transition-transform active:translate-y-0.5 hover:opacity-95"
+          >
+            <div className="space-y-1.5">
+              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20">
+                Primary Action
+              </span>
+              <div className="text-xl sm:text-2xl font-extrabold leading-tight">
+                {t('home.file_cta')}
+              </div>
+              <p className="text-xs opacity-90">
+                Photo, voice or GPS — auto-routed with SLA timer
+              </p>
+            </div>
+            <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+              <PlusCircle className="w-7 h-7" />
+            </div>
+          </button>
+
+          {/* 2. ORDER WATER TANKER (Bold Secondary Hero Card) */}
+          <button
+            type="button"
+            onClick={() => onNavigate('water')}
+            style={{
+              backgroundColor: 'var(--status-info-bg)',
+              borderColor: 'var(--status-info)',
+              color: 'var(--text-primary)',
+              borderRadius: 'var(--radius-lg)',
+              boxShadow: 'var(--shadow-md)',
+            }}
+            className="md:col-span-6 border-2 p-5 text-left flex items-center justify-between gap-4 cursor-pointer transition-transform active:translate-y-0.5 hover:opacity-95"
+          >
+            <div className="space-y-1.5">
+              <span
+                className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
+                style={{ backgroundColor: 'var(--status-info)', color: '#ffffff' }}
+              >
+                Smart Pooling
+              </span>
+              <div className="text-xl sm:text-2xl font-extrabold leading-tight" style={{ color: 'var(--status-info)' }}>
+                {t('home.tanker_cta')}
+              </div>
+              <p className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+                1,000–10,000L · Live GPS tracking &amp; ward batching
+              </p>
+            </div>
+            <div
+              className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+              style={{ backgroundColor: 'var(--status-info)', color: '#ffffff' }}
+            >
+              <Droplets className="w-7 h-7" />
+            </div>
+          </button>
+
+          {/* 3. TRACK COMPLAINT (Bold Full-Width Inline Lookup) */}
+          <div
+            className="md:col-span-12 theme-card p-4 sm:p-5 space-y-2.5"
+            style={{ borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-md)' }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Search className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
+                <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+                  Track Your Complaint Live
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('complaints')}
+                style={{ color: 'var(--accent-primary)' }}
+                className="text-xs font-semibold hover:underline cursor-pointer"
+              >
+                View all tickets →
+              </button>
+            </div>
+            <form onSubmit={handleQuickTrack} className="flex items-center gap-2">
+              <input
+                type="text"
+                value={trackCode}
+                onChange={(e) => setTrackCode(e.target.value)}
+                placeholder="Enter Ticket ID (e.g. NS-IND-2612-A4F91B)"
+                style={{
+                  backgroundColor: 'var(--surface-2)',
+                  borderColor: 'var(--border-subtle)',
+                  color: 'var(--text-primary)',
+                  borderRadius: 'var(--radius-sm)',
+                }}
+                className="flex-1 min-h-11 px-3.5 border text-sm font-mono-tabular"
+              />
+              <button
+                type="submit"
+                disabled={trackLoading}
+                style={{
+                  backgroundColor: 'var(--accent-primary)',
+                  color: 'var(--text-on-accent)',
+                  borderRadius: 'var(--radius-sm)',
+                }}
+                className="min-h-11 px-5 text-sm font-bold cursor-pointer"
+              >
+                {trackLoading ? t('common.loading') : 'Track'}
+              </button>
+            </form>
+            {trackedInfo && (
+              <div
+                style={{
+                  backgroundColor: 'var(--surface-2)',
+                  borderColor: 'var(--accent-primary)',
+                  borderRadius: 'var(--radius-sm)',
+                }}
+                className="border px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs animate-fade-up"
+              >
+                <span className="font-semibold truncate" style={{ color: 'var(--text-primary)' }}>
+                  <span className="font-mono-tabular" style={{ color: 'var(--accent-primary)' }}>{trackedInfo.ticket_id}</span> · {trackedInfo.title}
+                </span>
+                <span className="shrink-0 font-bold uppercase" style={{ color: 'var(--status-success)' }}>
+                  {t(`status.${trackedInfo.status}`)}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Clean Scroll Cue */}
         <div className="flex justify-center pt-1">
           <button
             type="button"
-            onClick={() => document.getElementById('home-actions-stage')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.getElementById('home-details-stage')?.scrollIntoView({ behavior: 'smooth' })}
             style={{
               backgroundColor: 'var(--surface-1)',
               borderColor: 'var(--border-subtle)',
               color: 'var(--text-secondary)',
               borderRadius: 'var(--radius-pill)',
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 border text-xs font-semibold cursor-pointer hover:opacity-90"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 border text-xs font-semibold cursor-pointer hover:opacity-90"
           >
-            <span>Civic Actions &amp; Quick Track</span>
+            <span>Scroll for 5-Day Forecast, Ward Pulse &amp; SOS</span>
             <ChevronDown className="w-3.5 h-3.5" />
           </button>
         </div>
       </section>
 
       {/* ============================================================
-          STAGE 2: CIVIC COMMAND DECK + LIFECYCLE TRACKER
+          STAGE 2: SCROLL DOWN — 5-DAY FORECAST, LIFECYCLE & MORE SERVICES
          ============================================================ */}
-      <section id="home-actions-stage" className="snap-start space-y-4 pt-2">
-        <div className="theme-card p-5 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent-primary)' }}>
-                Civic Command Deck
+      <section id="home-details-stage" className="snap-start space-y-4 pt-2">
+        {weather && (
+          <div className="theme-card p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent-primary)' }}>
+                  5-Day Outlook
+                </div>
+                <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                  Forecast &amp; Atmospheric Details
+                </h2>
               </div>
-              <h2 className="text-base sm:text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
-                Take Action in Seconds
-              </h2>
+              <button
+                type="button"
+                onClick={() => {
+                  const order: Array<'auto' | 'snow' | 'fire' | 'rain' | 'leaf'> = ['auto', 'snow', 'fire', 'rain', 'leaf'];
+                  setWxOverride((prev) => order[(order.indexOf(prev) + 1) % order.length]);
+                }}
+                style={{
+                  backgroundColor: 'var(--surface-2)',
+                  borderColor: 'var(--border-subtle)',
+                  color: 'var(--text-secondary)',
+                  borderRadius: 'var(--radius-pill)',
+                }}
+                className="text-[11px] font-semibold px-3 py-1 border cursor-pointer"
+              >
+                Effect: {wxOverride === 'auto' ? `Auto (${wxMood})` : wxMood}
+              </button>
             </div>
-          </div>
 
-          <GameButton
-            variant="role"
-            fullWidth
-            icon={<PlusCircle className="w-4 h-4" />}
-            onClick={() => onNavigate('file')}
-          >
-            {t('home.file_cta')}
-          </GameButton>
+            <div className="grid grid-cols-5 gap-2">
+              {(weather.forecast || []).slice(0, 5).map((d, idx) => (
+                <div
+                  key={d.day}
+                  className="px-2 py-2.5 text-center border transition-colors"
+                  style={{
+                    borderRadius: 'var(--radius-sm)',
+                    backgroundColor: idx === 0 ? 'var(--accent-soft)' : 'var(--surface-2)',
+                    borderColor: idx === 0 ? 'var(--accent-primary)' : 'var(--border-subtle)',
+                  }}
+                >
+                  <div className="text-[11px] font-bold" style={{ color: idx === 0 ? 'var(--accent-primary)' : 'var(--text-secondary)' }}>
+                    {idx === 0 ? 'Today' : d.day}
+                  </div>
+                  <div className="my-1.5 flex justify-center">
+                    {d.rainPct >= 40 ? (
+                      <CloudRain className="w-4 h-4" style={{ color: 'var(--status-info)' }} />
+                    ) : (
+                      <Sun className="w-4 h-4" style={{ color: 'var(--status-warning)' }} />
+                    )}
+                  </div>
+                  <div className="text-xs font-bold tabular-nums" style={{ color: 'var(--text-primary)' }}>
+                    {d.maxC}° <span style={{ color: 'var(--text-muted)' }}>{d.minC}°</span>
+                  </div>
+                  <div className="mt-1.5 h-1 w-full rounded-full overflow-hidden" style={{ backgroundColor: 'var(--border-subtle)' }}>
+                    <div className="h-full" style={{ width: `${Math.min(100, d.rainPct)}%`, backgroundColor: 'var(--accent-primary)' }} />
+                  </div>
+                </div>
+              ))}
+            </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <GameButton
-              variant="outline"
-              className="liquid-wave-card"
-              icon={<Droplets className="w-4 h-4" />}
-              onClick={() => onNavigate('water')}
+            <button
+              type="button"
+              onClick={() => setWeatherDetails((v) => !v)}
+              style={{ color: 'var(--accent-primary)' }}
+              className="text-xs font-semibold hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
-              {t('home.tanker_cta')}
-            </GameButton>
+              <span>Atmospheric Details</span>
+              {weatherDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            </button>
+
+            {weatherDetails && (
+              <div
+                className="text-xs font-semibold tabular-nums flex flex-wrap items-center gap-4 px-3 py-2 border"
+                style={{
+                  backgroundColor: 'var(--surface-2)',
+                  borderColor: 'var(--border-subtle)',
+                  color: 'var(--text-primary)',
+                  borderRadius: 'var(--radius-sm)',
+                }}
+              >
+                <span>Humidity {weather.humidityPct}%</span>
+                <span>Wind {weather.windKph} km/h</span>
+                <span>Rain Chance {weather.rainChancePct}%</span>
+                <span>Source: {weather.source}</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="theme-card p-5 space-y-4">
+          <LifecycleFlow activeStep={lifecycleStep} />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <GameButton
               variant="outline"
               className="liquid-wave-card"
@@ -490,58 +637,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
               {t('topbar.sos')}
             </GameButton>
           </div>
-        </div>
-
-        {/* Complaint Lifecycle & Quick Ticket Lookup */}
-        <div className="theme-card p-4 sm:p-5 space-y-3">
-          <LifecycleFlow activeStep={lifecycleStep} />
-          <form onSubmit={handleQuickTrack} className="flex items-center gap-2">
-            <div className="relative flex-1">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-muted)' }} />
-              <input
-                type="text"
-                value={trackCode}
-                onChange={(e) => setTrackCode(e.target.value)}
-                placeholder="Track ticket ID (e.g. NS-IND-2612-A4F91B)"
-                style={{
-                  backgroundColor: 'var(--surface-2)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--text-primary)',
-                  borderRadius: 'var(--radius-sm)',
-                }}
-                className="w-full min-h-10 pl-8 pr-3 border text-xs font-mono-tabular"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={trackLoading}
-              style={{
-                backgroundColor: 'var(--accent-primary)',
-                color: 'var(--text-on-accent)',
-                borderRadius: 'var(--radius-sm)',
-              }}
-              className="min-h-10 px-4 text-xs font-semibold cursor-pointer"
-            >
-              {trackLoading ? t('common.loading') : 'Track'}
-            </button>
-          </form>
-          {trackedInfo && (
-            <div
-              style={{
-                backgroundColor: 'var(--surface-2)',
-                borderColor: 'var(--accent-primary)',
-                borderRadius: 'var(--radius-sm)',
-              }}
-              className="border px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs animate-fade-up"
-            >
-              <span className="font-semibold truncate" style={{ color: 'var(--text-primary)' }}>
-                <span className="font-mono-tabular" style={{ color: 'var(--accent-primary)' }}>{trackedInfo.ticket_id}</span> · {trackedInfo.title}
-              </span>
-              <span className="shrink-0 font-bold uppercase" style={{ color: 'var(--status-success)' }}>
-                {t(`status.${trackedInfo.status}`)}
-              </span>
-            </div>
-          )}
         </div>
       </section>
 
