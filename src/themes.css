@@ -1,0 +1,593 @@
+/* ============================================================================
+   NagarSeva — Elite Multi-Theme & Color Token System
+   5 Flagship OS-Inspired Design Languages × Light & Dark Modes
+   60-30-10 Luxury Balance | Calibrated OKLCH + Hex Fallbacks | WCAG AA/AAA
+   ============================================================================ */
+
+/* Base shared tokens & defaults (Apple Glassmorphic Light fallback) */
+:root {
+  --transition-theme: background-color 200ms ease, border-color 200ms ease, color 150ms ease;
+
+  /* Geometry & Physics defaults */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --blur-glass: 16px;
+  --blur-saturate: 180%;
+
+  /* Status tokens (Light defaults — overridden in Dark) */
+  --status-success: #15803d;
+  --status-success-bg: #dcfce7;
+  --status-warning: #b45309;
+  --status-warning-bg: #fef3c7;
+  --status-danger: #b91c1c;
+  --status-danger-bg: #fee2e2;
+  --status-info: #0369a1;
+  --status-info-bg: #e0f2fe;
+
+  /* Brand civic tricolor accents (high-contrast calibrated) */
+  --saffron: #ff9933;
+  --saffron-deep: #c25e00;
+}
+
+/* ============================================================================
+   1. APPLE GLASSMORPHIC (apple-glass) — iOS / macOS Liquid Frost
+   Squircle geometry (14-24px), frosted glass + specular 1px top rim
+   ============================================================================ */
+html[data-theme="apple-glass"][data-mode="light"],
+:root {
+  color-scheme: light;
+  --bg-canvas: #f4f6fb;
+  --bg-canvas: oklch(0.972 0.008 255);
+  --bg-subtle: #e9eef7;
+  --bg-subtle: oklch(0.945 0.014 255);
+  --surface-1: #ffffff;
+  --surface-2: #eef2f9;
+  --surface-hover: #e4eaf5;
+  --surface-glass: rgba(255, 255, 255, 0.74);
+  --surface-glass-border: rgba(15, 23, 42, 0.1);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --text-primary: #0b1222;
+  --text-secondary: #28354d;
+  --text-muted: #4b5a73;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #0066cc;
+  --accent-primary: oklch(0.51 0.18 252);
+  --accent-hover: #0052a3;
+  --accent-soft: rgba(0, 102, 204, 0.11);
+  --accent-gradient: linear-gradient(135deg, #0066cc 0%, #0284c7 100%);
+  --accent-glow: 0 8px 24px -6px rgba(0, 102, 204, 0.35);
+
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --ring-focus: rgba(0, 102, 204, 0.45);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+  --blur-glass: 16px;
+  --blur-saturate: 180%;
+
+  --shadow-sm: 0 1px 3px rgba(11, 18, 34, 0.06), 0 1px 2px rgba(11, 18, 34, 0.04);
+  --shadow-md: 0 10px 28px -8px rgba(11, 18, 34, 0.1), 0 2px 6px rgba(11, 18, 34, 0.04);
+  --shadow-lg: 0 20px 44px -12px rgba(11, 18, 34, 0.14);
+  --shadow-glass: 0 12px 32px -8px rgba(11, 18, 34, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme="apple-glass"][data-mode="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #090d16;
+  --bg-canvas: oklch(0.155 0.024 260);
+  --bg-subtle: #0f1626;
+  --surface-1: #131b2e;
+  --surface-2: #1b2640;
+  --surface-hover: #223052;
+  --surface-glass: rgba(19, 27, 46, 0.72);
+  --surface-glass-border: rgba(255, 255, 255, 0.14);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #dbe4f3;
+  --text-muted: #9fb0cc;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #3b82f6;
+  --accent-primary: oklch(0.64 0.19 255);
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.18);
+  --accent-gradient: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+  --accent-glow: 0 8px 28px -6px rgba(59, 130, 246, 0.45);
+
+  --border-subtle: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --ring-focus: rgba(96, 165, 250, 0.55);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+  --blur-glass: 16px;
+  --blur-saturate: 180%;
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 32px -8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+  --shadow-glass: 0 14px 36px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* ============================================================================
+   2. GOOGLE MATERIAL YOU (material-you) — Material 3 Expressive
+   Tonal surface elevation, pill buttons, airy 20-28px container radii
+   ============================================================================ */
+html[data-theme="material-you"][data-mode="light"] {
+  color-scheme: light;
+  --bg-canvas: #f7f6f2;
+  --bg-canvas: oklch(0.972 0.008 95);
+  --bg-subtle: #eeece4;
+  --surface-1: #ffffff;
+  --surface-2: #eae7dd;
+  --surface-hover: #e1ddd0;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --surface-glass-border: rgba(28, 35, 33, 0.08);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+  --text-primary: #191c1b;
+  --text-secondary: #343b39;
+  --text-muted: #525c59;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #145a6e;
+  --accent-primary: oklch(0.45 0.09 218);
+  --accent-hover: #0e4656;
+  --accent-soft: rgba(20, 90, 110, 0.12);
+  --accent-gradient: linear-gradient(135deg, #145a6e 0%, #1d7874 100%);
+  --accent-glow: 0 6px 20px -6px rgba(20, 90, 110, 0.28);
+
+  --border-subtle: rgba(25, 28, 27, 0.1);
+  --border-strong: rgba(25, 28, 27, 0.2);
+  --ring-focus: rgba(20, 90, 110, 0.45);
+
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+  --blur-glass: 12px;
+  --blur-saturate: 130%;
+
+  --shadow-sm: 0 1px 2px rgba(25, 28, 27, 0.04);
+  --shadow-md: 0 4px 14px -4px rgba(25, 28, 27, 0.07);
+  --shadow-lg: 0 12px 28px -8px rgba(25, 28, 27, 0.1);
+  --shadow-glass: 0 4px 16px -4px rgba(25, 28, 27, 0.08);
+}
+
+html[data-theme="material-you"][data-mode="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #111417;
+  --bg-canvas: oklch(0.185 0.012 240);
+  --bg-subtle: #181c21;
+  --surface-1: #1d2228;
+  --surface-2: #272e36;
+  --surface-hover: #303944;
+  --surface-glass: rgba(29, 34, 40, 0.86);
+  --surface-glass-border: rgba(226, 232, 240, 0.11);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --text-primary: #eef2f6;
+  --text-secondary: #cfd8e3;
+  --text-muted: #9aa7b8;
+  --text-on-accent: #07222b;
+
+  --accent-primary: #67d4ec;
+  --accent-primary: oklch(0.81 0.11 210);
+  --accent-hover: #8be0f2;
+  --accent-soft: rgba(103, 212, 236, 0.16);
+  --accent-gradient: linear-gradient(135deg, #67d4ec 0%, #5eead4 100%);
+  --accent-glow: 0 6px 22px -6px rgba(103, 212, 236, 0.35);
+
+  --border-subtle: rgba(226, 232, 240, 0.12);
+  --border-strong: rgba(226, 232, 240, 0.24);
+  --ring-focus: rgba(103, 212, 236, 0.5);
+
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+  --blur-glass: 12px;
+  --blur-saturate: 130%;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 18px -4px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 16px 34px -8px rgba(0, 0, 0, 0.48);
+  --shadow-glass: 0 8px 20px -4px rgba(0, 0, 0, 0.42);
+}
+
+/* ============================================================================
+   3. WINDOWS FLUENT (windows-fluent) — Mica & Acrylic Depth
+   Precision 6-10px radii, directional 1px reveal borders, structured hierarchy
+   ============================================================================ */
+html[data-theme="windows-fluent"][data-mode="light"] {
+  color-scheme: light;
+  --bg-canvas: #f2f4f8;
+  --bg-canvas: oklch(0.964 0.006 250);
+  --bg-subtle: #e7ebf2;
+  --surface-1: #ffffff;
+  --surface-2: #edf1f7;
+  --surface-hover: #e2e8f0;
+  --surface-glass: rgba(248, 250, 252, 0.78);
+  --surface-glass-border: rgba(15, 23, 42, 0.12);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #525d6d;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #0067c0;
+  --accent-primary: oklch(0.49 0.17 250);
+  --accent-hover: #00549e;
+  --accent-soft: rgba(0, 103, 192, 0.11);
+  --accent-gradient: linear-gradient(135deg, #0067c0 0%, #0078d4 100%);
+  --accent-glow: 0 4px 16px -4px rgba(0, 103, 192, 0.32);
+
+  --border-subtle: rgba(17, 24, 39, 0.12);
+  --border-strong: rgba(17, 24, 39, 0.25);
+  --ring-focus: rgba(0, 103, 192, 0.5);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 8px;
+  --blur-glass: 14px;
+  --blur-saturate: 150%;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.12);
+  --shadow-glass: 0 8px 24px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme="windows-fluent"][data-mode="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #14171d;
+  --bg-canvas: oklch(0.2 0.012 255);
+  --bg-subtle: #1b1f27;
+  --surface-1: #20252f;
+  --surface-2: #2a313e;
+  --surface-hover: #333c4b;
+  --surface-glass: rgba(32, 37, 47, 0.78);
+  --surface-glass-border: rgba(255, 255, 255, 0.12);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  --text-primary: #f3f6fa;
+  --text-secondary: #d1d9e6;
+  --text-muted: #9da8ba;
+  --text-on-accent: #071929;
+
+  --accent-primary: #4cc2ff;
+  --accent-primary: oklch(0.77 0.14 230);
+  --accent-hover: #70ceff;
+  --accent-soft: rgba(76, 194, 255, 0.16);
+  --accent-gradient: linear-gradient(135deg, #4cc2ff 0%, #38bdf8 100%);
+  --accent-glow: 0 6px 20px -4px rgba(76, 194, 255, 0.35);
+
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --ring-focus: rgba(76, 194, 255, 0.55);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 8px;
+  --blur-glass: 14px;
+  --blur-saturate: 150%;
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.56);
+  --shadow-glass: 0 10px 26px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================================================
+   4. SAMSUNG ONE UI (samsung-oneui) — Ergonomic High-Contrast Clarity
+   Clean matte elevated cards on contrasted canvas, 22-26px radii, cobalt blue
+   ============================================================================ */
+html[data-theme="samsung-oneui"][data-mode="light"] {
+  color-scheme: light;
+  --bg-canvas: #f2f3f7;
+  --bg-subtle: #e7e9f0;
+  --surface-1: #ffffff;
+  --surface-2: #edeff5;
+  --surface-hover: #e3e6ef;
+  --surface-glass: rgba(255, 255, 255, 0.92);
+  --surface-glass-border: rgba(15, 23, 42, 0.08);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  --text-primary: #0a0f1c;
+  --text-secondary: #263044;
+  --text-muted: #505b70;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #1454c4;
+  --accent-primary: oklch(0.47 0.19 258);
+  --accent-hover: #0f4199;
+  --accent-soft: rgba(20, 84, 196, 0.11);
+  --accent-gradient: linear-gradient(135deg, #1454c4 0%, #2563eb 100%);
+  --accent-glow: 0 6px 20px -4px rgba(20, 84, 196, 0.3);
+
+  --border-subtle: rgba(10, 15, 28, 0.09);
+  --border-strong: rgba(10, 15, 28, 0.2);
+  --ring-focus: rgba(20, 84, 196, 0.45);
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-pill: 9999px;
+  --blur-glass: 12px;
+  --blur-saturate: 120%;
+
+  --shadow-sm: 0 1px 2px rgba(10, 15, 28, 0.04);
+  --shadow-md: 0 4px 16px -4px rgba(10, 15, 28, 0.06);
+  --shadow-lg: 0 12px 28px -6px rgba(10, 15, 28, 0.09);
+  --shadow-glass: 0 6px 18px -4px rgba(10, 15, 28, 0.07);
+}
+
+html[data-theme="samsung-oneui"][data-mode="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #080b12;
+  --bg-subtle: #0f1420;
+  --surface-1: #141a26;
+  --surface-2: #1d2536;
+  --surface-hover: #263147;
+  --surface-glass: rgba(20, 26, 38, 0.9);
+  --surface-glass-border: rgba(255, 255, 255, 0.1);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #dce4f0;
+  --text-muted: #9aa7bd;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #3b82f6;
+  --accent-primary: oklch(0.64 0.2 256);
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.18);
+  --accent-gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  --accent-glow: 0 6px 22px -4px rgba(59, 130, 246, 0.42);
+
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --ring-focus: rgba(96, 165, 250, 0.55);
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-pill: 9999px;
+  --blur-glass: 12px;
+  --blur-saturate: 120%;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.6);
+  --shadow-glass: 0 8px 22px rgba(0, 0, 0, 0.48);
+}
+
+/* ============================================================================
+   5. ONEPLUS OXYGENOS (oneplus-oxygen) — Minimalist Speed & Precision
+   Matte obsidian/porcelain, razor-thin hairline borders, crimson/ember accent
+   ============================================================================ */
+html[data-theme="oneplus-oxygen"][data-mode="light"] {
+  color-scheme: light;
+  --bg-canvas: #fafafa;
+  --bg-subtle: #f1f2f4;
+  --surface-1: #ffffff;
+  --surface-2: #f4f4f6;
+  --surface-hover: #eaecef;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --surface-glass-border: rgba(17, 19, 23, 0.12);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+  --text-primary: #101216;
+  --text-secondary: #2e333c;
+  --text-muted: #565e6c;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #c81e1e;
+  --accent-primary: oklch(0.52 0.2 25);
+  --accent-hover: #a51616;
+  --accent-soft: rgba(200, 30, 30, 0.1);
+  --accent-gradient: linear-gradient(135deg, #c81e1e 0%, #ea580c 100%);
+  --accent-glow: 0 6px 18px -4px rgba(200, 30, 30, 0.3);
+
+  --border-subtle: rgba(16, 18, 22, 0.12);
+  --border-strong: rgba(16, 18, 22, 0.26);
+  --ring-focus: rgba(200, 30, 30, 0.45);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+  --blur-glass: 12px;
+  --blur-saturate: 130%;
+
+  --shadow-sm: 0 1px 2px rgba(16, 18, 22, 0.04);
+  --shadow-md: 0 4px 12px rgba(16, 18, 22, 0.06);
+  --shadow-lg: 0 12px 24px rgba(16, 18, 22, 0.09);
+  --shadow-glass: 0 6px 18px rgba(16, 18, 22, 0.07);
+}
+
+html[data-theme="oneplus-oxygen"][data-mode="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0b0c0e;
+  --bg-subtle: #121418;
+  --surface-1: #16181d;
+  --surface-2: #1f2229;
+  --surface-hover: #282c36;
+  --surface-glass: rgba(22, 24, 29, 0.86);
+  --surface-glass-border: rgba(255, 255, 255, 0.13);
+  --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --text-primary: #f5f6f8;
+  --text-secondary: #d4d7de;
+  --text-muted: #98a0ae;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #ef4444;
+  --accent-primary: oklch(0.63 0.21 25);
+  --accent-hover: #f87171;
+  --accent-soft: rgba(239, 68, 68, 0.16);
+  --accent-gradient: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  --accent-glow: 0 6px 22px -4px rgba(239, 68, 68, 0.42);
+
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.26);
+  --ring-focus: rgba(239, 68, 68, 0.55);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+  --blur-glass: 12px;
+  --blur-saturate: 130%;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.65);
+  --shadow-glass: 0 8px 22px rgba(0, 0, 0, 0.52);
+}
+
+/* ============================================================================
+   DARK MODE SEMANTIC STATUS TOKENS (All 5 Themes)
+   ============================================================================ */
+html[data-mode="dark"] {
+  --status-success: #4ade80;
+  --status-success-bg: rgba(34, 197, 94, 0.16);
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(245, 158, 11, 0.16);
+  --status-danger: #f87171;
+  --status-danger-bg: rgba(239, 68, 68, 0.16);
+  --status-info: #38bdf8;
+  --status-info-bg: rgba(56, 189, 248, 0.16);
+  --saffron-deep: #ffb366;
+}
+
+/* ============================================================================
+   ROLE-DESK ACCENT HARMONIZATION (Preserves Worker Green & Admin Navy/Amber)
+   ============================================================================ */
+html[data-mode="light"] [data-role="worker"] {
+  --accent-primary: #138808;
+  --accent-hover: #0d6605;
+  --accent-soft: rgba(19, 136, 8, 0.11);
+  --text-on-accent: #ffffff;
+}
+html[data-mode="dark"] [data-role="worker"] {
+  --accent-primary: #22c55e;
+  --accent-hover: #4ade80;
+  --accent-soft: rgba(34, 197, 94, 0.16);
+  --text-on-accent: #052e16;
+}
+
+/* ============================================================================
+   LEGACY AGENTS.MD & --ns-* ALIASES (100% Backwards Compatibility)
+   ============================================================================ */
+:root,
+html[data-mode="light"],
+html[data-mode="dark"],
+[data-role] {
+  --bg: var(--bg-canvas);
+  --surface: var(--surface-1);
+  --surface-2: var(--surface-2);
+  --border: var(--border-subtle);
+  --text: var(--text-primary);
+  --text-muted: var(--text-muted);
+  --accent: var(--accent-primary);
+  --accent-hover: var(--accent-hover);
+  --accent-contrast: var(--text-on-accent);
+  --success: var(--status-success);
+  --warning: var(--status-warning);
+  --danger: var(--status-danger);
+
+  --ns-bg-canvas: var(--bg-canvas);
+  --ns-bg-surface: var(--surface-1);
+  --ns-bg-elevated: var(--surface-2);
+  --ns-border-solid: var(--border-subtle);
+  --ns-shadow-hard: rgba(15, 23, 42, 0.08);
+  --ns-text-primary: var(--text-primary);
+  --ns-text-muted: var(--text-muted);
+  --ns-role-accent: var(--accent-primary);
+  --ns-role-accent-edge: var(--accent-hover);
+  --ns-role-accent-soft: var(--surface-2);
+  --ns-role-accent-text: var(--text-on-accent);
+}
+
+/* ============================================================================
+   NATIVE BROWSER CHROME, GLASS FALLBACKS & REDUCED TRANSPARENCY
+   ============================================================================ */
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+/* Subtle themed scrollbars */
+.panel-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+/* Smart Glass Surface (GPU-budgeted single-layer blur) */
+.theme-glass {
+  background: var(--surface-glass);
+  border: 1px solid var(--surface-glass-border);
+  box-shadow: var(--shadow-glass), var(--surface-specular);
+  backdrop-filter: blur(var(--blur-glass)) saturate(var(--blur-saturate));
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(var(--blur-saturate));
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .theme-glass {
+    background: var(--surface-1);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .theme-glass {
+    background: var(--surface-1);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Semantic Card & Button Primitives */
+.theme-card {
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-theme);
+}
+
+.theme-btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-theme), transform 150ms ease;
+}
+.theme-btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+.theme-btn-primary:focus-visible {
+  outline: 2px solid var(--ring-focus);
+  outline-offset: 2px;
+}

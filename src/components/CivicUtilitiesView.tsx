@@ -52,7 +52,7 @@ interface PublicStats {
   avgResolutionHours: number;
 }
 
-const CHART_COLORS = ['#0F3D5E', '#14B8A6', '#0284C7', '#D97706', '#64748B'];
+const CHART_COLORS = ['var(--accent-primary)', '#14B8A6', '#0284C7', 'var(--status-warning)', '#64748B'];
 
 export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: string) => void }> = ({
   user,
@@ -189,8 +189,8 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
                 onClick={() => setSubTab(tab.id)}
                 className={`min-h-10 px-3 rounded-xl text-xs font-semibold flex items-center gap-2 border cursor-pointer ${
                   subTab === tab.id
-                    ? 'bg-[#0F3D5E] text-white border-[#0F3D5E]'
-                    : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+                    ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                    : 'bg-[var(--surface-2)] border-[var(--border-subtle)]'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -204,8 +204,8 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
       {/* GLANCE & SCHEMES */}
       {subTab === 'glance' && glance && (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-teal-200 dark:border-teal-900 bg-teal-50/70 dark:bg-teal-950/30 p-4 space-y-1">
-            <div className="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 flex items-center gap-1.5">
+          <div className="rounded-2xl border border-teal-200 bg-[var(--accent-soft)]/70 p-4 space-y-1">
+            <div className="text-xs font-bold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               {t('civic.briefing_title')}
             </div>
@@ -216,15 +216,15 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
             <div className="lg:col-span-7 space-y-3">
               {glance.schemes.map((s) => (
                 <div key={s.id} className="surface-card p-4 space-y-1.5">
-                  <div className="flex items-center justify-between text-xs text-slate-500">
+                  <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                     <span className="uppercase font-semibold">{s.topic}</span>
                     <span>
                       {s.source_name} · {t('civic.verified_at')} {s.last_verified_at}
                     </span>
                   </div>
                   <h3 className="font-bold text-base">{s.title}</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">{s.summary}</p>
-                  <div className="text-xs text-slate-500">{s.eligibility}</div>
+                  <p className="text-sm text-[var(--text-secondary)]">{s.summary}</p>
+                  <div className="text-xs text-[var(--text-muted)]">{s.eligibility}</div>
                 </div>
               ))}
             </div>
@@ -259,9 +259,9 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
 
               <div className="surface-card p-4 space-y-2">
                 {glance.taxDeadlines.map((td) => (
-                  <div key={td.title} className="text-xs border-b last:border-0 border-slate-100 dark:border-slate-800 pb-2 last:pb-0">
+                  <div key={td.title} className="text-xs border-b last:border-0 border-[var(--border-subtle)] pb-2 last:pb-0">
                     <div className="font-bold">{td.title}</div>
-                    <div className="font-mono-tabular text-amber-600">{td.dueDate} · {td.note}</div>
+                    <div className="font-mono-tabular text-[var(--status-warning)]">{td.dueDate} · {td.note}</div>
                   </div>
                 ))}
               </div>
@@ -282,22 +282,22 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
                   onClick={() => setPlaceType(tp)}
                   className={`min-h-11 px-3.5 rounded-xl text-xs font-semibold capitalize border cursor-pointer ${
                     placeType === tp
-                      ? 'bg-[#0F3D5E] text-white border-[#0F3D5E]'
-                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'
+                      ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--surface-1)]'
                   }`}
                 >
                   {tp.replace('_', ' ')}
                 </button>
               ))}
             </div>
-            <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5 text-xs">
+            <div className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-0.5 text-xs">
               {(['split', 'list', 'map'] as const).map((mode) => (
                 <button
                   key={mode}
                   type="button"
                   onClick={() => setNearMeView(mode)}
                   className={`min-h-10 px-3 rounded-lg font-semibold capitalize cursor-pointer ${
-                    nearMeView === mode ? 'bg-[#0F3D5E] text-white' : 'text-slate-600 dark:text-slate-300'
+                    nearMeView === mode ? 'bg-[var(--accent-primary)] text-white' : 'text-[var(--text-secondary)]'
                   }`}
                 >
                   {mode}
@@ -325,10 +325,10 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
           {nearMeView !== 'map' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-80 panel-scroll">
               {places.map((p) => (
-                <div key={p.id} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 flex items-center justify-between gap-2">
+                <div key={p.id} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-3 flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div className="text-sm font-bold truncate">{p.name}</div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-[var(--text-muted)]">
                       {p.address} · <span className="font-mono-tabular">{p.distanceMeters}m</span>
                       {' · '}
                       <span>{p.openNow}</span>
@@ -338,7 +338,7 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
                     href={`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lng}#map=16/${p.lat}/${p.lng}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="shrink-0 min-h-11 px-3.5 rounded-xl bg-sky-600 text-white text-xs font-semibold inline-flex items-center gap-1"
+                    className="shrink-0 min-h-11 px-3.5 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-semibold inline-flex items-center gap-1"
                   >
                     <Navigation className="w-3.5 h-3.5" />
                     {t('civic.navigate')}
@@ -354,27 +354,27 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
       {subTab === 'transparency' && stats && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-              <div className="text-xs text-slate-500">{t('home.kpi_submitted')}</div>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-4">
+              <div className="text-xs text-[var(--text-muted)]">{t('home.kpi_submitted')}</div>
               <div className="text-2xl font-bold tabular-nums">{formatNumber(stats.totals.total)}</div>
             </div>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-              <div className="text-xs text-slate-500">{t('home.kpi_resolved')}</div>
-              <div className="text-2xl font-bold tabular-nums text-emerald-600">{formatNumber(stats.totals.resolved)}</div>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-4">
+              <div className="text-xs text-[var(--text-muted)]">{t('home.kpi_resolved')}</div>
+              <div className="text-2xl font-bold tabular-nums text-[var(--status-success)]">{formatNumber(stats.totals.resolved)}</div>
             </div>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-              <div className="text-xs text-slate-500">{t('home.kpi_sla')}</div>
-              <div className="text-2xl font-bold tabular-nums text-teal-600">{stats.slaCompliancePct}%</div>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-4">
+              <div className="text-xs text-[var(--text-muted)]">{t('home.kpi_sla')}</div>
+              <div className="text-2xl font-bold tabular-nums text-[var(--accent-primary)]">{stats.slaCompliancePct}%</div>
             </div>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-              <div className="text-xs text-slate-500">Avg SLA</div>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-4">
+              <div className="text-xs text-[var(--text-muted)]">Avg SLA</div>
               <div className="text-2xl font-bold tabular-nums">{stats.avgResolutionHours}h</div>
             </div>
           </div>
 
           <div className="surface-card p-4">
             <h3 className="text-sm font-bold mb-3 flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-sky-600" />
+              <Building2 className="w-4 h-4 text-[var(--status-info)]" />
               {t('complaints.title')}
             </h3>
             <div className="h-64 w-full">
@@ -383,7 +383,7 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
                   <XAxis dataKey="category" tick={{ fontSize: 11 }} />
                   <YAxis tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Bar dataKey="total" fill="#0F3D5E" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="total" fill="var(--accent-primary)" radius={[6, 6, 0, 0]} />
                   <Bar dataKey="resolved" fill="#14B8A6" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -399,11 +399,11 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
           <div className="lg:col-span-6 surface-card p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className={`w-3 h-3 rounded-full ${callActive ? (speakerPulse ? 'bg-emerald-400 animate-ping' : 'bg-emerald-500') : 'bg-slate-400'}`} />
+                <span className={`w-3 h-3 rounded-full ${callActive ? (speakerPulse ? 'bg-emerald-400 animate-ping' : 'bg-[var(--status-success)]') : 'bg-slate-400'}`} />
                 <span className="text-sm font-bold">{t('civic.ivr_dial')} (1800-NAGAR-SEVA)</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-mono-tabular text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">
+                <span className="font-mono-tabular text-xs px-2 py-1 rounded bg-[var(--surface-2)]">
                   {String(Math.floor(callSeconds / 60)).padStart(2, '0')}:{String(callSeconds % 60).padStart(2, '0')}
                 </span>
                 <button
@@ -413,7 +413,7 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
                     if (!callActive) setCallSeconds(0);
                   }}
                   className={`min-h-11 px-3 rounded-xl text-xs font-bold text-white cursor-pointer ${
-                    callActive ? 'bg-rose-600' : 'bg-[#138808]'
+                    callActive ? 'bg-[var(--status-danger)]' : 'bg-[#138808]'
                   }`}
                 >
                   {callActive ? 'End Call' : 'Start Call'}
@@ -426,11 +426,11 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
               value={ivrPhone}
               onChange={(e) => setIvrPhone(e.target.value)}
               aria-label="Caller Phone"
-              className="w-full min-h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono-tabular"
+              className="w-full min-h-11 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm font-mono-tabular"
             />
 
-            <div className="rounded-xl bg-slate-950 text-emerald-300 p-3 text-xs font-mono-tabular min-h-20 space-y-1">
-              <div className="text-[10px] uppercase tracking-wider text-slate-400">
+            <div className="rounded-xl bg-[var(--bg-canvas)] text-emerald-300 p-3 text-xs font-mono-tabular min-h-20 space-y-1">
+              <div className="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
                 {speakerPulse ? '🔊 Speaking...' : callActive ? 'Call Connected' : 'Ready to Dial'}
               </div>
               <div>{ivrPrompt}</div>
@@ -447,7 +447,7 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
                   key={btn.label}
                   type="button"
                   onClick={() => sendDtmf(btn.digit)}
-                  className="min-h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
+                  className="min-h-11 px-3 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold cursor-pointer"
                 >
                   {btn.label}
                 </button>
@@ -460,12 +460,12 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
                 value={ivrVoiceNote}
                 onChange={(e) => setIvrVoiceNote(e.target.value)}
                 placeholder="Speak / type voice complaint..."
-                className="flex-1 min-h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
+                className="flex-1 min-h-11 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-xs"
               />
               <button
                 type="button"
                 onClick={() => sendDtmf('2')}
-                className="min-h-11 px-3 rounded-xl bg-[#FF9933] text-slate-950 text-xs font-bold cursor-pointer"
+                className="min-h-11 px-3 rounded-xl bg-[#FF9933] text-[var(--text-primary)] text-xs font-bold cursor-pointer"
               >
                 File Voice (2)
               </button>
@@ -505,7 +505,7 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
           <div className="lg:col-span-6 surface-card p-4 flex flex-col justify-between gap-3">
             <div className="space-y-2">
               <div className="text-sm font-bold flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-teal-600" />
+                <MessageSquare className="w-4 h-4 text-[var(--accent-primary)]" />
                 {t('civic.sms_send')}
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -519,7 +519,7 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
                     key={kw}
                     type="button"
                     onClick={(e) => sendSmsKeyword(e, kw)}
-                    className="min-h-10 px-2.5 rounded-full border border-teal-300 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/30 text-[11px] font-mono-tabular font-semibold cursor-pointer"
+                    className="min-h-10 px-2.5 rounded-full border border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[11px] font-mono-tabular font-semibold cursor-pointer"
                   >
                     {kw}
                   </button>
@@ -527,23 +527,23 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
               </div>
             </div>
 
-            <div className="flex-1 min-h-56 max-h-72 panel-scroll space-y-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800">
+            <div className="flex-1 min-h-56 max-h-72 panel-scroll space-y-2 p-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border-subtle)]">
               {smsThread.map((msg, idx) => (
                 <div key={idx} className={`flex flex-col ${msg.direction === 'inbound' ? 'items-end' : 'items-start'}`}>
                   <div
                     className={`max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${
                       msg.direction === 'inbound'
-                        ? 'bg-[#0F3D5E] text-white'
-                        : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100'
+                        ? 'bg-[var(--accent-primary)] text-white'
+                        : 'bg-[var(--surface-1)] border border-[var(--border-subtle)] text-[var(--text-primary)]'
                     }`}
                   >
                     {msg.text}
                   </div>
-                  <span className="text-[10px] text-slate-400 mt-0.5 px-1">{msg.time}</span>
+                  <span className="text-[10px] text-[var(--text-muted)] mt-0.5 px-1">{msg.time}</span>
                 </div>
               ))}
               {logs.sms.slice(0, 3).map((s, idx) => (
-                <div key={`db-${idx}`} className="text-[11px] text-slate-400 font-mono-tabular px-1">
+                <div key={`db-${idx}`} className="text-[11px] text-[var(--text-muted)] font-mono-tabular px-1">
                   [{String(s.direction)}] {String(s.body)}
                 </div>
               ))}
@@ -555,9 +555,9 @@ export const CivicUtilitiesView: React.FC<{ user: User | null; onNotify: (msg: s
                 value={smsText}
                 onChange={(e) => setSmsText(e.target.value)}
                 placeholder="Type COMPLAINT / STATUS <id> / TANKER / HELP"
-                className="flex-1 min-h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono-tabular"
+                className="flex-1 min-h-11 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm font-mono-tabular"
               />
-              <button type="submit" className="min-h-11 px-4 rounded-xl bg-[#0F3D5E] text-white text-xs font-semibold cursor-pointer">
+              <button type="submit" className="min-h-11 px-4 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-semibold cursor-pointer">
                 {t('ai.send')}
               </button>
             </form>

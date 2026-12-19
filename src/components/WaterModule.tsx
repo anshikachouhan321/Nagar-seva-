@@ -316,7 +316,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
           <button
             type="button"
             onClick={() => setQuoteIdx((i) => (i + 1) % WATER_QUOTES.length)}
-            className="shrink-0 min-h-9 px-3 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold cursor-pointer"
+            className="shrink-0 min-h-9 px-3 rounded-lg bg-[var(--surface-1)]/15 hover:bg-[var(--surface-1)]/25 border border-[var(--surface-1)]/25 text-xs font-bold cursor-pointer"
           >
             Next Quote
           </button>
@@ -326,7 +326,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
       <div className="surface-card p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="text-lg font-bold tracking-tight flex items-center gap-2">
-            <Droplets className="w-5 h-5 text-sky-600" />
+            <Droplets className="w-5 h-5 text-[var(--status-info)]" />
             {t('water.title')}
           </h1>
         </div>
@@ -392,7 +392,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
             </div>
             {savedAddresses.length > 0 && (
               <div className="space-y-1.5">
-                <div className="text-xs font-semibold text-slate-500">{t('water.saved_addr')}</div>
+                <div className="text-xs font-semibold text-[var(--text-muted)]">{t('water.saved_addr')}</div>
                 <div className="flex flex-wrap gap-2">
                   {savedAddresses.map((sa) => (
                     <button
@@ -404,7 +404,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                         setLng(sa.lng);
                         if (sa.landmark) setLandmark(sa.landmark);
                       }}
-                      className="min-h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold cursor-pointer"
+                      className="min-h-9 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-xs font-semibold cursor-pointer"
                     >
                       {sa.label}
                     </button>
@@ -421,8 +421,8 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                   onClick={() => setQuantityLitres(cap)}
                   className={`min-h-11 rounded-xl border text-xs font-bold font-mono-tabular cursor-pointer ${
                     quantityLitres === cap
-                      ? 'bg-sky-600 text-white border-sky-600'
-                      : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800'
+                      ? 'bg-[var(--accent-primary)] text-white border-sky-600'
+                      : 'border-[var(--border-subtle)] bg-[var(--surface-2)]'
                   }`}
                 >
                   {formatNumber(cap)} L
@@ -432,11 +432,11 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-semibold text-slate-500">{t('water.purpose')}</label>
+                <label className="text-xs font-semibold text-[var(--text-muted)]">{t('water.purpose')}</label>
                 <select
                   value={purpose}
                   onChange={(e) => setPurpose(e.target.value)}
-                  className="mt-1 w-full min-h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                  className="mt-1 w-full min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm"
                 >
                   <option value="drinking">Drinking</option>
                   <option value="household">Household</option>
@@ -445,11 +445,11 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                 </select>
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-500">{t('water.urgency')}</label>
+                <label className="text-xs font-semibold text-[var(--text-muted)]">{t('water.urgency')}</label>
                 <select
                   value={urgency}
                   onChange={(e) => setUrgency(e.target.value as 'normal' | 'urgent' | 'emergency')}
-                  className="mt-1 w-full min-h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                  className="mt-1 w-full min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm"
                 >
                   <option value="normal">Normal</option>
                   <option value="urgent">Urgent</option>
@@ -459,11 +459,11 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-500">{t('water.slot')}</label>
+              <label className="text-xs font-semibold text-[var(--text-muted)]">{t('water.slot')}</label>
               <select
                 value={preferredSlot}
                 onChange={(e) => setPreferredSlot(e.target.value)}
-                className="mt-1 w-full min-h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                className="mt-1 w-full min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm"
               >
                 <option value="Morning 07:00-09:00">Morning 07:00-09:00</option>
                 <option value="Midday 12:00-14:00">Midday 12:00-14:00</option>
@@ -476,14 +476,14 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder={t('wizard.address')}
-              className="w-full min-h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+              className="w-full min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm"
             />
             <input
               type="text"
               value={landmark}
               onChange={(e) => setLandmark(e.target.value)}
               placeholder={t('water.landmark')}
-              className="w-full min-h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+              className="w-full min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm"
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input
@@ -491,12 +491,12 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                 value={floorNotes}
                 onChange={(e) => setFloorNotes(e.target.value)}
                 placeholder="Floor / Flat / Sump Notes"
-                className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm"
               />
               <select
                 value={paymentMode}
                 onChange={(e) => setPaymentMode(e.target.value as 'free_municipal' | 'subsidized' | 'paid_stub')}
-                className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm"
               >
                 <option value="free_municipal">Municipal Free (Crisis Ward)</option>
                 <option value="subsidized">Subsidized Municipal</option>
@@ -525,7 +525,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
           </div>
 
           <div className="lg:col-span-6 space-y-2">
-            <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
               <span>{t('wizard.pick_map')}</span>
               <button
                 type="button"
@@ -535,7 +535,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                     setLng(Number(p.coords.longitude.toFixed(6)));
                   })
                 }
-                className="text-sky-600 font-semibold inline-flex items-center gap-1 cursor-pointer"
+                className="text-[var(--status-info)] font-semibold inline-flex items-center gap-1 cursor-pointer"
               >
                 <LocateFixed className="w-3.5 h-3.5" />
                 {t('wizard.use_gps')}
@@ -558,18 +558,18 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
         <div className="surface-card p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold flex items-center gap-2">
-              <Navigation className="w-4 h-4 text-sky-600" />
+              <Navigation className="w-4 h-4 text-[var(--status-info)]" />
               {t('water.tab_driver')}
             </h2>
-            <span className="text-xs text-slate-500">{trips.length} active trips</span>
+            <span className="text-xs text-[var(--text-muted)]">{trips.length} active trips</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {orders
               .filter((o) => o.status !== 'confirmed_by_citizen')
               .map((ord) => (
-                <div key={ord.id} className="rounded-xl border border-slate-200 dark:border-white/10 p-3 space-y-2 bg-white dark:bg-[#0f1624]">
+                <div key={ord.id} className="rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 p-3 space-y-2 bg-[var(--surface-1)] dark:bg-[#0f1624]">
                   <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="font-mono-tabular text-sky-700 dark:text-sky-400">
+                    <span className="font-mono-tabular text-[var(--status-info)]">
                       {ord.order_code} · Stop #{ord.stop_sequence || 1}
                     </span>
                     <span className="uppercase">{ord.status}</span>
@@ -580,7 +580,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDriverStep(ord.id)}
-                        className="min-h-9 px-3 rounded-lg bg-sky-600 text-white text-xs font-semibold cursor-pointer"
+                        className="min-h-9 px-3 rounded-lg bg-[var(--accent-primary)] text-white text-xs font-semibold cursor-pointer"
                       >
                         {t('water.simulate_step')}
                       </button>
@@ -590,12 +590,12 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                       value={otpInput[ord.id] || ''}
                       onChange={(e) => setOtpInput((prev) => ({ ...prev, [ord.id]: e.target.value }))}
                       placeholder="OTP / QR-..."
-                      className="w-32 min-h-9 px-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs font-mono-tabular"
+                      className="w-32 min-h-9 px-2.5 rounded-lg border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs font-mono-tabular"
                     />
                     <button
                       type="button"
                       onClick={() => handleVerifyDelivery(ord.id)}
-                      className="min-h-9 px-3 rounded-lg bg-emerald-600 text-white text-xs font-semibold cursor-pointer"
+                      className="min-h-9 px-3 rounded-lg bg-[var(--status-success)] text-white text-xs font-semibold cursor-pointer"
                     >
                       {t('water.verify_delivery')}
                     </button>
@@ -608,11 +608,11 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
 
       {subTab === 'track' && !user && (
         <div className="surface-card p-6 text-center space-y-3">
-          <p className="text-sm font-medium text-slate-600 dark:text-slate-300">{t('water.signin_to_track')}</p>
+          <p className="text-sm font-medium text-[var(--text-secondary)]">{t('water.signin_to_track')}</p>
           <button
             type="button"
             onClick={onRequireAuth}
-            className="min-h-10 px-4 rounded-xl bg-[#0F3D5E] hover:bg-[#134e78] text-white text-xs font-semibold cursor-pointer"
+            className="min-h-10 px-4 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold cursor-pointer"
           >
             {t('topbar.signin')}
           </button>
@@ -628,25 +628,25 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                 onClick={() => setActiveOrderId(ord.id)}
                 className={`rounded-2xl border p-4 space-y-2.5 cursor-pointer transition ${
                   trackedOrder?.id === ord.id
-                    ? 'border-sky-500 bg-sky-50/40 dark:bg-sky-950/20'
-                    : 'border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0f1624]'
+                    ? 'border-sky-500 bg-[var(--status-info-bg)]/40'
+                    : 'border-[var(--border-subtle)] dark:border-[var(--surface-1)]/[0.08] bg-[var(--surface-1)] dark:bg-[#0f1624]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-mono-tabular font-bold text-sky-700 dark:text-sky-400">
+                  <span className="font-mono-tabular font-bold text-[var(--status-info)]">
                     {ord.order_code} · {formatNumber(ord.quantity_litres)}L
                   </span>
-                  <span className="font-semibold uppercase text-slate-600 dark:text-slate-300">{ord.status}</span>
+                  <span className="font-semibold uppercase text-[var(--text-secondary)]">{ord.status}</span>
                 </div>
                 <div className="text-sm font-semibold">{ord.address}</div>
-                <div className="text-xs text-slate-500 flex flex-wrap gap-x-2">
+                <div className="text-xs text-[var(--text-muted)] flex flex-wrap gap-x-2">
                   <span>{ord.ward_name}</span>
                   <span>·</span>
                   <span className="font-mono-tabular">OTP: {ord.delivery_otp}</span>
                   {ord.delivery_qr_token ? (
                     <>
                       <span>·</span>
-                      <span className="font-mono-tabular text-[11px] text-sky-700 dark:text-sky-300">
+                      <span className="font-mono-tabular text-[11px] text-[var(--status-info)]">
                         QR: {ord.delivery_qr_token}
                       </span>
                     </>
@@ -666,7 +666,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                 </div>
 
                 {ord.status !== 'confirmed_by_citizen' && (
-                  <div className="pt-2 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap items-center gap-2">
+                  <div className="pt-2 border-t border-[var(--border-subtle)] dark:border-[var(--surface-1)]/[0.06] flex flex-wrap items-center gap-2">
                     {ord.trip_id && canStepDriver && (
                       <button
                         type="button"
@@ -674,9 +674,9 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                           e.stopPropagation();
                           handleDriverStep(ord.id);
                         }}
-                        className="min-h-9 px-3 rounded-lg bg-slate-100 dark:bg-[#161f33] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                        className="min-h-9 px-3 rounded-lg bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <Navigation className="w-3.5 h-3.5 text-sky-600" />
+                        <Navigation className="w-3.5 h-3.5 text-[var(--status-info)]" />
                         {t('water.simulate_step')}
                       </button>
                     )}
@@ -686,11 +686,11 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                       onClick={(e) => e.stopPropagation()}
                       onChange={(e) => setOtpInput((prev) => ({ ...prev, [ord.id]: e.target.value }))}
                       placeholder="OTP / QR-..."
-                      className="w-36 min-h-9 px-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#161f33] text-xs font-mono-tabular"
+                      className="w-36 min-h-9 px-2.5 rounded-lg border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-1)] dark:bg-[var(--surface-2)] text-xs font-mono-tabular"
                     />
                     <label
                       onClick={(e) => e.stopPropagation()}
-                      className="min-h-9 px-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      className="min-h-9 px-2.5 rounded-lg border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                     >
                       {deliveryPhotos[ord.id] ? 'Photo Ready' : 'Photo'}
                       <input
@@ -717,7 +717,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                         e.stopPropagation();
                         handleVerifyDelivery(ord.id);
                       }}
-                      className="min-h-9 px-3 rounded-lg bg-emerald-600 text-white text-xs font-semibold cursor-pointer"
+                      className="min-h-9 px-3 rounded-lg bg-[var(--status-success)] text-white text-xs font-semibold cursor-pointer"
                     >
                       {t('water.verify_delivery')}
                     </button>
@@ -741,7 +741,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                         lat: trackedOrder.lat,
                         lng: trackedOrder.lng,
                         label: `${trackedOrder.order_code} (${trackedOrder.address})`,
-                        color: '#0F3D5E',
+                        color: 'var(--accent-primary)',
                       },
                     ]
                   : []),
@@ -777,21 +777,21 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
           <div className="surface-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="text-base font-bold flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-teal-600" />
+                <Sparkles className="w-4 h-4 text-[var(--accent-primary)]" />
                 {t('water.tab_batch')}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">500m radius · 2h slot cluster · capacity bin-packing</p>
+              <p className="text-xs text-[var(--text-muted)]">500m radius · 2h slot cluster · capacity bin-packing</p>
             </div>
             {canRunBatch ? (
               <button
                 type="button"
                 onClick={handleRunBatch}
-                className="min-h-11 px-4 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold cursor-pointer"
+                className="min-h-11 px-4 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary)] text-white text-sm font-semibold cursor-pointer"
               >
                 {t('water.run_batch')}
               </button>
             ) : (
-              <div className="text-xs font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 px-3 py-2 rounded-xl">
+              <div className="text-xs font-medium text-[var(--status-warning)] bg-[var(--status-warning-bg)] border border-[var(--status-warning)] px-3 py-2 rounded-xl">
                 {t('water.staff_dispatch_hint')}
               </div>
             )}
@@ -799,20 +799,20 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="surface-card p-4">
-              <div className="text-xs text-slate-500 dark:text-slate-400">{t('water.trips_saved')}</div>
-              <div className="mt-1 text-2xl font-bold tabular-nums text-emerald-600">
+              <div className="text-xs text-[var(--text-muted)]">{t('water.trips_saved')}</div>
+              <div className="mt-1 text-2xl font-bold tabular-nums text-[var(--status-success)]">
                 {formatNumber(batchResult?.tripsSaved ?? Math.max(1, orders.filter((o) => o.batched_neighbors_count > 0).length - 1))}
               </div>
             </div>
             <div className="surface-card p-4">
-              <div className="text-xs text-slate-500 dark:text-slate-400">{t('water.litres_saved')}</div>
-              <div className="mt-1 text-2xl font-bold tabular-nums text-sky-600">
+              <div className="text-xs text-[var(--text-muted)]">{t('water.litres_saved')}</div>
+              <div className="mt-1 text-2xl font-bold tabular-nums text-[var(--status-info)]">
                 {formatNumber(batchResult?.litresSavedEquivalent ?? 8000)} L
               </div>
             </div>
             <div className="surface-card p-4">
-              <div className="text-xs text-slate-500 dark:text-slate-400">{t('water.utilization')}</div>
-              <div className="mt-1 text-2xl font-bold tabular-nums text-teal-600">
+              <div className="text-xs text-[var(--text-muted)]">{t('water.utilization')}</div>
+              <div className="mt-1 text-2xl font-bold tabular-nums text-[var(--accent-primary)]">
                 {formatNumber(batchResult?.capacityUtilizationPct ?? 88)}%
               </div>
             </div>
@@ -822,13 +822,13 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
             {trips.map((tr) => (
               <div key={tr.id} className="surface-card p-4 space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono-tabular font-bold text-[#0F3D5E] dark:text-sky-400">
+                  <span className="font-mono-tabular font-bold text-[var(--accent-primary)]">
                     {tr.trip_code} · {tr.registration_no}
                   </span>
                   <span className="uppercase font-semibold">{tr.status}</span>
                 </div>
                 <div className="text-sm font-semibold">{tr.driver_name}</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 font-mono-tabular">
+                <div className="text-xs text-[var(--text-muted)] font-mono-tabular">
                   {formatNumber(tr.total_litres)} / {formatNumber(tr.capacity_litres)} L · {tr.stops_count} stops · {tr.estimated_distance_km} km
                 </div>
               </div>
@@ -847,7 +847,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                   type="button"
                   onClick={() => setShowHeatmap((v) => !v)}
                   className={`min-h-9 px-3 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer ${
-                    showHeatmap ? 'bg-rose-600 text-white border-rose-600' : 'border-slate-200 dark:border-slate-700'
+                    showHeatmap ? 'bg-[var(--status-danger)] text-white border-rose-600' : 'border-[var(--border-subtle)]'
                   }`}
                 >
                   <Flame className="w-3.5 h-3.5" />
@@ -857,7 +857,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                   type="button"
                   onClick={() => setShowAgri((v) => !v)}
                   className={`min-h-9 px-3 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer ${
-                    showAgri ? 'bg-emerald-600 text-white border-emerald-600' : 'border-slate-200 dark:border-slate-700'
+                    showAgri ? 'bg-[var(--status-success)] text-white border-emerald-600' : 'border-[var(--border-subtle)]'
                   }`}
                 >
                   <Sprout className="w-3.5 h-3.5" />
@@ -865,7 +865,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                 </button>
                 <a
                   href={apiUrl('/water/crisis-zones/export.csv')}
-                  className="min-h-9 px-3 rounded-xl bg-[#0F3D5E] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                  className="min-h-9 px-3 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-semibold inline-flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
                   {t('water.export_csv')}
@@ -873,7 +873,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="min-h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-9 px-3 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   {t('water.export_pdf')}
@@ -903,7 +903,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
 
               <div className="lg:col-span-5 space-y-3">
                 {selectedZone && (
-                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-4 space-y-2">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] p-4 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-base">{selectedZone.name}</span>
                       <span
@@ -913,7 +913,7 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                         WCI {selectedZone.wci}
                       </span>
                     </div>
-                    <div className="text-xs text-slate-600 dark:text-slate-300">{selectedZone.top_issue}</div>
+                    <div className="text-xs text-[var(--text-secondary)]">{selectedZone.top_issue}</div>
                     <div className="grid grid-cols-2 gap-2 text-xs pt-1">
                       <div>30d Complaints: <strong className="tabular-nums">{selectedZone.complaints_30d}</strong></div>
                       <div>Tanker Demand: <strong className="tabular-nums">{selectedZone.tanker_demand_30d}</strong></div>
@@ -922,27 +922,27 @@ export const WaterModule: React.FC<WaterModuleProps> = ({
                     </div>
 
                     {showAgri && (
-                      <div className="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700 space-y-1 text-xs">
-                        <div className="font-bold text-emerald-700 dark:text-emerald-400">
+                      <div className="mt-2 pt-2 border-t border-[var(--border-subtle)] space-y-1 text-xs">
+                        <div className="font-bold text-[var(--status-success)]">
                           {t('water.agri_toggle')}: {selectedZone.soil_status} ({selectedZone.soil_fertility_index}/100)
                         </div>
                         <div>
                           Moisture: <strong>{selectedZone.moisture_pct}%</strong> · GW: <strong>{selectedZone.groundwater_stage}</strong>
                         </div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-[11px] text-[var(--text-muted)]">
                           {selectedZone.agri_source} · {selectedZone.agri_measured_at}
                         </div>
                       </div>
                     )}
                     {wciHistory.filter((h) => h.ward_id === selectedZone.id).length > 0 && (
-                      <div className="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700 space-y-1 text-xs">
-                        <div className="font-bold text-slate-700 dark:text-slate-200">WCI Trend History</div>
+                      <div className="mt-2 pt-2 border-t border-[var(--border-subtle)] space-y-1 text-xs">
+                        <div className="font-bold text-[var(--text-secondary)]">WCI Trend History</div>
                         <div className="flex flex-wrap gap-1.5">
                           {wciHistory
                             .filter((h) => h.ward_id === selectedZone.id)
                             .slice(0, 5)
                             .map((h, idx) => (
-                              <span key={idx} className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono-tabular text-[11px]">
+                              <span key={idx} className="px-2 py-0.5 rounded bg-[var(--surface-1)] border border-[var(--border-subtle)] font-mono-tabular text-[11px]">
                                 {h.recorded_at.slice(0, 10)}: {h.wci}
                               </span>
                             ))}

@@ -71,9 +71,9 @@ export const SosDrawer: React.FC<{ open: boolean; onClose: () => void; onNotify:
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="w-full sm:max-w-lg max-h-[88dvh] rounded-t-2xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0f1624] flex flex-col overflow-hidden shadow-2xl">
-        <div className="px-5 py-4 bg-rose-600 text-white flex items-center justify-between">
+    <div className="fixed inset-0 z-50 bg-[var(--bg-canvas)]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="w-full sm:max-w-lg max-h-[88dvh] rounded-t-2xl sm:rounded-2xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/[0.08] bg-[var(--surface-1)] dark:bg-[#0f1624] flex flex-col overflow-hidden shadow-2xl">
+        <div className="px-5 py-4 bg-[var(--status-danger)] text-white flex items-center justify-between">
           <div>
             <h2 className="text-base font-bold flex items-center gap-2">
               <ShieldAlert className="w-5 h-5" />
@@ -84,7 +84,7 @@ export const SosDrawer: React.FC<{ open: boolean; onClose: () => void; onNotify:
           <button
             type="button"
             onClick={onClose}
-            className="min-w-10 min-h-10 rounded-xl bg-white/15 flex items-center justify-center cursor-pointer"
+            className="min-w-10 min-h-10 rounded-xl bg-[var(--surface-1)]/15 flex items-center justify-center cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -94,7 +94,7 @@ export const SosDrawer: React.FC<{ open: boolean; onClose: () => void; onNotify:
           <button
             type="button"
             onClick={handleShareLocation}
-            className="w-full min-h-11 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-200 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full min-h-11 rounded-xl bg-[var(--status-danger-bg)] border border-[var(--status-danger)] text-[var(--status-danger)] font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
           >
             <Share2 className="w-4 h-4" />
             {t('sos.share_loc')}
@@ -104,17 +104,17 @@ export const SosDrawer: React.FC<{ open: boolean; onClose: () => void; onNotify:
             {helplines.map((h) => (
               <div
                 key={h.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between gap-3"
+                className="rounded-xl border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
                   <div className="text-sm font-bold truncate">{h.name}</div>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-[var(--text-muted)]">
                     {h.city} · {h.verified_source} ({h.last_verified_at})
                   </div>
                 </div>
                 <a
                   href={`tel:${h.number}`}
-                  className="shrink-0 min-h-10 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono-tabular text-sm font-bold inline-flex items-center gap-1.5"
+                  className="shrink-0 min-h-10 px-3.5 rounded-xl bg-[var(--status-success)] hover:bg-[var(--status-success)] text-white font-mono-tabular text-sm font-bold inline-flex items-center gap-1.5"
                 >
                   <PhoneCall className="w-3.5 h-3.5" />
                   {h.number}

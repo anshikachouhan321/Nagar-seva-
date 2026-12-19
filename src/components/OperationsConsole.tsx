@@ -146,9 +146,9 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
   if (!user || user.role === 'citizen' || user.account_state !== 'approved') {
     return (
       <div className="max-w-xl mx-auto surface-card p-6 text-center space-y-3">
-        <Wrench className="w-8 h-8 text-teal-600 mx-auto" />
+        <Wrench className="w-8 h-8 text-[var(--accent-primary)] mx-auto" />
         <h2 className="text-base font-bold">{t('nav.ops')}</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-[var(--text-muted)]">
           {user?.account_state === 'pending_verification'
             ? t('auth.kyc_pending_banner')
             : `${t('auth.worker')} / ${t('auth.admin')}`}
@@ -156,7 +156,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
         <button
           type="button"
           onClick={onRequireAuth}
-          className="min-h-11 px-5 rounded-xl bg-[#0F3D5E] text-white text-sm font-semibold cursor-pointer"
+          className="min-h-11 px-5 rounded-xl bg-[var(--accent-primary)] text-white text-sm font-semibold cursor-pointer"
         >
           {user?.account_state === 'pending_verification' ? t('auth.kyc_submit_btn') : t('auth.quick_demo')}
         </button>
@@ -307,8 +307,8 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
               onClick={() => setSubTab(tab.id)}
               className={`min-h-10 px-4 rounded-xl text-xs font-semibold flex items-center gap-2 border cursor-pointer transition-colors ${
                 subTab === tab.id
-                  ? 'bg-[#0F3D5E] text-white border-[#0F3D5E]'
-                  : 'bg-slate-50 dark:bg-[#161f33] border-slate-200 dark:border-white/10'
+                  ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                  : 'bg-[var(--surface-2)] dark:bg-[var(--surface-2)] border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -326,15 +326,15 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="font-bold text-sm">{t(workerStats.titleKey)}</div>
-                    <div className="text-slate-500 dark:text-slate-400">
+                    <div className="text-[var(--text-muted)]">
                       Solved: {formatNumber(workerStats.solvedCount)} · Rating {workerStats.avgRating}★
                     </div>
                   </div>
-                  <div className="font-mono-tabular font-bold text-lg text-[#138808] dark:text-emerald-400">
+                  <div className="font-mono-tabular font-bold text-lg text-[#138808]">
                     {formatNumber(workerStats.points)} pts
                   </div>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-[var(--surface-2)] overflow-hidden">
                   <div
                     className="h-full rounded-full tricolor-bar transition-all duration-300"
                     style={{ width: `${Math.min(100, Math.max(10, Math.round((workerStats.points % 500) / 5)))}%` }}
@@ -353,16 +353,16 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                 }}
                 className={`rounded-2xl border p-4 cursor-pointer space-y-1 transition-colors ${
                   selectedTask?.id === task.id
-                    ? 'border-teal-500 bg-teal-50/40 dark:bg-teal-950/20'
-                    : 'border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0f1624]'
+                    ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]/40'
+                    : 'border-[var(--border-subtle)] dark:border-[var(--surface-1)]/[0.08] bg-[var(--surface-1)] dark:bg-[#0f1624]'
                 }`}
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-mono-tabular font-bold">{task.ticket_id}</span>
-                  <span className="text-amber-600 font-mono-tabular">{formatDate(task.sla_due_at)}</span>
+                  <span className="text-[var(--status-warning)] font-mono-tabular">{formatDate(task.sla_due_at)}</span>
                 </div>
                 <div className="text-sm font-bold">{task.title}</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">
+                <div className="text-xs text-[var(--text-muted)]">
                   {task.address} · {t(`status.${task.status}`)}
                 </div>
               </div>
@@ -371,10 +371,10 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
 
           <div className="lg:col-span-6 surface-card p-4 space-y-3">
             <h3 className="text-sm font-bold flex items-center gap-2">
-              <Camera className="w-4 h-4 text-teal-600" />
+              <Camera className="w-4 h-4 text-[var(--accent-primary)]" />
               {t('ops.capture_proof')}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{t('ops.within_radius')}</p>
+            <p className="text-xs text-[var(--text-muted)]">{t('ops.within_radius')}</p>
             {selectedTask && (
               <div className="space-y-3">
                 <div className="text-xs font-mono-tabular font-semibold">
@@ -386,26 +386,26 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                     step="0.0001"
                     value={proofLat}
                     onChange={(e) => setProofLat(Number(e.target.value))}
-                    className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs font-mono-tabular"
+                    className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs font-mono-tabular"
                   />
                   <input
                     type="number"
                     step="0.0001"
                     value={proofLng}
                     onChange={(e) => setProofLng(Number(e.target.value))}
-                    className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs font-mono-tabular"
+                    className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs font-mono-tabular"
                   />
                 </div>
-                <label className="min-h-10 px-3 rounded-xl border border-dashed border-slate-300 dark:border-white/15 inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                <label className="min-h-10 px-3 rounded-xl border border-dashed border-[var(--border-strong)] dark:border-[var(--surface-1)]/15 inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
                   <Upload className="w-4 h-4" />
                   <span>{t('ops.capture_proof')}</span>
                   <input type="file" accept="image/*" capture="environment" onChange={handlePhotoSelect} className="hidden" />
                 </label>
-                <img src={proofPhoto} alt="" className="h-36 w-full object-cover rounded-xl border border-slate-200 dark:border-white/10" />
+                <img src={proofPhoto} alt="" className="h-36 w-full object-cover rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10" />
                 <button
                   type="button"
                   onClick={handleUploadProof}
-                  className="w-full min-h-11 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold cursor-pointer"
+                  className="w-full min-h-11 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary)] text-white text-sm font-semibold cursor-pointer"
                 >
                   {t('ops.capture_proof')}
                 </button>
@@ -419,11 +419,11 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
         <div className="space-y-4">
           {officerQueue.length >= 2 && (
             <div className="surface-card p-4 flex flex-wrap items-center gap-2">
-              <GitMerge className="w-4 h-4 text-sky-600" />
+              <GitMerge className="w-4 h-4 text-[var(--status-info)]" />
               <select
                 value={mergeMaster}
                 onChange={(e) => setMergeMaster(e.target.value)}
-                className="min-h-9 px-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs"
+                className="min-h-9 px-2.5 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs"
               >
                 {officerQueue.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -434,7 +434,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
               <select
                 value={mergeDup}
                 onChange={(e) => setMergeDup(e.target.value)}
-                className="min-h-9 px-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs"
+                className="min-h-9 px-2.5 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs"
               >
                 {officerQueue.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -456,7 +456,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                     onNotify(e instanceof Error ? e.message : t('common.error_generic'));
                   }
                 }}
-                className="min-h-9 px-3 rounded-xl bg-[#0F3D5E] text-white text-xs font-semibold cursor-pointer"
+                className="min-h-9 px-3 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-semibold cursor-pointer"
               >
                 {t('ops.merge_dup')}
               </button>
@@ -474,13 +474,13 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                     {c.ticket_id} · {c.ward_name} · Score {c.priority_score}
                   </div>
                   <div className="text-sm font-bold truncate">{c.title}</div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">{t(`status.${c.status}`)}</div>
+                  <div className="text-xs text-[var(--text-muted)]">{t(`status.${c.status}`)}</div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <select
                     defaultValue={c.assigned_worker_id || ''}
                     onChange={(e) => e.target.value && handleReassign(c.id, e.target.value)}
-                    className="min-h-9 px-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs"
+                    className="min-h-9 px-2.5 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs"
                   >
                     <option value="">{t('ops.reassign')}</option>
                     {workersList.map((w) => (
@@ -492,7 +492,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                   <button
                     type="button"
                     onClick={() => handleFlagFake(c.id)}
-                    className="min-h-9 px-3 rounded-xl bg-rose-600 text-white text-xs font-semibold cursor-pointer"
+                    className="min-h-9 px-3 rounded-xl bg-[var(--status-danger)] text-white text-xs font-semibold cursor-pointer"
                   >
                     {t('ops.flag_fake')}
                   </button>
@@ -514,22 +514,22 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                   value={kycRejectReason}
                   onChange={(e) => setKycRejectReason(e.target.value)}
                   placeholder={t('ops.kyc_reject_reason')}
-                  className="min-h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs"
+                  className="min-h-8 px-2.5 rounded-lg border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs"
                 />
               )}
             </div>
             {kycDocPreview && (
-              <div className="rounded-xl border border-slate-200 dark:border-white/10 p-2.5 space-y-2">
+              <div className="rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 p-2.5 space-y-2">
                 <div className="flex items-center justify-between text-xs font-semibold">
                   <span>{kycDocPreview.maskedId}</span>
-                  <button type="button" onClick={() => setKycDocPreview(null)} className="text-rose-600 cursor-pointer">
+                  <button type="button" onClick={() => setKycDocPreview(null)} className="text-[var(--status-danger)] cursor-pointer">
                     {t('common.close')}
                   </button>
                 </div>
                 {kycDocPreview.docMimeType?.startsWith('image/') ? (
                   <img src={kycDocPreview.documentDataUrl} alt={kycDocPreview.maskedId} className="max-h-36 rounded-lg object-contain" />
                 ) : (
-                  <a href={kycDocPreview.documentDataUrl} download={`${kycDocPreview.maskedId}.pdf`} className="text-xs text-sky-600 underline">
+                  <a href={kycDocPreview.documentDataUrl} download={`${kycDocPreview.maskedId}.pdf`} className="text-xs text-[var(--status-info)] underline">
                     {kycDocPreview.maskedId} ({kycDocPreview.docMimeType || 'doc'})
                   </a>
                 )}
@@ -537,12 +537,12 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
             )}
             <div className="space-y-2 max-h-72 panel-scroll">
               {kycQueue.map((k) => (
-                <div key={String(k.id)} className="rounded-xl border border-slate-100 dark:border-white/[0.08] p-3 flex items-center justify-between gap-2 text-xs">
+                <div key={String(k.id)} className="rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/[0.08] p-3 flex items-center justify-between gap-2 text-xs">
                   <div>
                     <div className="font-bold">
                       {String(k.full_name)} (@{String(k.username)}) · {String(k.role)}
                     </div>
-                    <div className="font-mono-tabular text-slate-500 dark:text-slate-400">
+                    <div className="font-mono-tabular text-[var(--text-muted)]">
                       {String(k.doc_type).toUpperCase()}: {String(k.masked_id)} · {String(k.status)}
                     </div>
                   </div>
@@ -551,7 +551,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                       <button
                         type="button"
                         onClick={() => handleViewKycDoc(String(k.id))}
-                        className="px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-[#161f33] text-[11px] font-semibold cursor-pointer"
+                        className="px-2 py-1.5 rounded-lg bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-[11px] font-semibold cursor-pointer"
                       >
                         {t('ops.kyc_view_doc')}
                       </button>
@@ -561,7 +561,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                         <button
                           type="button"
                           onClick={() => handleKycDecision(String(k.id), 'approved')}
-                          className="p-2 rounded-lg bg-emerald-600 text-white cursor-pointer"
+                          className="p-2 rounded-lg bg-[var(--status-success)] text-white cursor-pointer"
                           title={t('ops.kyc_approve')}
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
@@ -569,7 +569,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                         <button
                           type="button"
                           onClick={() => handleKycDecision(String(k.id), 'rejected')}
-                          className="p-2 rounded-lg bg-rose-600 text-white cursor-pointer"
+                          className="p-2 rounded-lg bg-[var(--status-danger)] text-white cursor-pointer"
                           title={t('ops.kyc_reject')}
                         >
                           <XCircle className="w-3.5 h-3.5" />
@@ -586,7 +586,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
             <h3 className="text-sm font-bold">Users & Audit Logs</h3>
             <div className="space-y-1 max-h-48 pr-1.5 panel-scroll">
               {adminUsers.map((u) => (
-                <div key={String(u.id)} className="flex items-center justify-between gap-2 text-xs border-b border-slate-100 dark:border-white/[0.06] py-1.5">
+                <div key={String(u.id)} className="flex items-center justify-between gap-2 text-xs border-b border-[var(--border-subtle)] dark:border-[var(--surface-1)]/[0.06] py-1.5">
                   <span className="truncate">
                     <strong>{String(u.full_name)}</strong> ({String(u.role)}) · {String(u.account_state)}
                   </span>
@@ -595,7 +595,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                       <button
                         type="button"
                         onClick={() => handleUserState(String(u.id), 'approved')}
-                        className="px-2 py-1 rounded bg-emerald-600 text-white cursor-pointer"
+                        className="px-2 py-1 rounded bg-[var(--status-success)] text-white cursor-pointer"
                       >
                         {t('ops.restore')}
                       </button>
@@ -603,7 +603,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                       <button
                         type="button"
                         onClick={() => handleUserState(String(u.id), 'suspended')}
-                        className="px-2 py-1 rounded bg-amber-600 text-white cursor-pointer"
+                        className="px-2 py-1 rounded bg-[var(--status-warning)] text-white cursor-pointer"
                       >
                         {t('ops.suspend')}
                       </button>
@@ -612,8 +612,8 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                 </div>
               ))}
             </div>
-            <div className="text-xs font-bold text-slate-500 dark:text-slate-400 pt-2">Audit Log</div>
-            <div className="space-y-1 max-h-32 panel-scroll text-[11px] font-mono-tabular text-slate-500 dark:text-slate-400">
+            <div className="text-xs font-bold text-[var(--text-muted)] pt-2">Audit Log</div>
+            <div className="space-y-1 max-h-32 panel-scroll text-[11px] font-mono-tabular text-[var(--text-muted)]">
               {auditLogs.slice(0, 8).map((a) => (
                 <div key={String(a.id)}>
                   {String(a.action)} · {String(a.entity_type)} · {formatDate(String(a.created_at))}
@@ -626,28 +626,28 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
             <div className="lg:col-span-6 surface-card p-4 space-y-2.5">
               <h3 className="text-sm font-bold">Analytics & Worker Performance</h3>
               <div className="grid grid-cols-4 gap-2 text-center text-xs">
-                <div className="rounded-xl bg-slate-50 dark:bg-[#161f33] p-2">
+                <div className="rounded-xl bg-[var(--surface-2)] dark:bg-[var(--surface-2)] p-2">
                   <div className="font-bold font-mono-tabular">{analytics.slaSummary.total}</div>
-                  <div className="text-[11px] text-slate-500">Total</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">Total</div>
                 </div>
-                <div className="rounded-xl bg-slate-50 dark:bg-[#161f33] p-2">
-                  <div className="font-bold font-mono-tabular text-amber-600">{analytics.slaSummary.breached}</div>
-                  <div className="text-[11px] text-slate-500">Escalated</div>
+                <div className="rounded-xl bg-[var(--surface-2)] dark:bg-[var(--surface-2)] p-2">
+                  <div className="font-bold font-mono-tabular text-[var(--status-warning)]">{analytics.slaSummary.breached}</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">Escalated</div>
                 </div>
-                <div className="rounded-xl bg-slate-50 dark:bg-[#161f33] p-2">
-                  <div className="font-bold font-mono-tabular text-emerald-600">{analytics.slaSummary.citizen_confirmed}</div>
-                  <div className="text-[11px] text-slate-500">Verified</div>
+                <div className="rounded-xl bg-[var(--surface-2)] dark:bg-[var(--surface-2)] p-2">
+                  <div className="font-bold font-mono-tabular text-[var(--status-success)]">{analytics.slaSummary.citizen_confirmed}</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">Verified</div>
                 </div>
-                <div className="rounded-xl bg-slate-50 dark:bg-[#161f33] p-2">
+                <div className="rounded-xl bg-[var(--surface-2)] dark:bg-[var(--surface-2)] p-2">
                   <div className="font-bold font-mono-tabular">{analytics.slaSummary.unconfirmed_auto}</div>
-                  <div className="text-[11px] text-slate-500">72h Auto</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">72h Auto</div>
                 </div>
               </div>
               <div className="space-y-1 max-h-36 panel-scroll text-xs">
                 {(analytics.workerPerf || []).map((w) => (
-                  <div key={w.id} className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-white/[0.06]">
+                  <div key={w.id} className="flex items-center justify-between py-1 border-b border-[var(--border-subtle)] dark:border-[var(--surface-1)]/[0.06]">
                     <span className="font-semibold">{w.full_name}</span>
-                    <span className="font-mono-tabular text-slate-500">
+                    <span className="font-mono-tabular text-[var(--text-muted)]">
                       {w.solved} solved · {w.reopened} reopened · {w.avg_rating}★
                     </span>
                   </div>
@@ -665,14 +665,14 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                   value={newTankerReg}
                   onChange={(e) => setNewTankerReg(e.target.value)}
                   placeholder="MP-09-NS-..."
-                  className="min-h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs"
+                  className="min-h-8 px-2.5 rounded-lg border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs"
                 />
                 <input
                   type="text"
                   value={newTankerDriver}
                   onChange={(e) => setNewTankerDriver(e.target.value)}
                   placeholder="Driver Name"
-                  className="min-h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs"
+                  className="min-h-8 px-2.5 rounded-lg border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs"
                 />
                 <div className="flex gap-1">
                   <input
@@ -680,7 +680,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                     value={newTankerPhone}
                     onChange={(e) => setNewTankerPhone(e.target.value)}
                     placeholder="+9198..."
-                    className="flex-1 min-w-0 min-h-8 px-2 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs"
+                    className="flex-1 min-w-0 min-h-8 px-2 rounded-lg border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs"
                   />
                   <button
                     type="button"
@@ -695,7 +695,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                       setNewTankerPhone('');
                       await loadData();
                     }}
-                    className="px-2.5 rounded-lg bg-[#0F3D5E] text-white text-xs font-semibold cursor-pointer"
+                    className="px-2.5 rounded-lg bg-[var(--accent-primary)] text-white text-xs font-semibold cursor-pointer"
                   >
                     +
                   </button>
@@ -703,7 +703,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
               </div>
               <div className="space-y-1 max-h-36 panel-scroll text-xs">
                 {tankersList.map((tk) => (
-                  <div key={tk.id} className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-white/[0.06]">
+                  <div key={tk.id} className="flex items-center justify-between py-1 border-b border-[var(--border-subtle)] dark:border-[var(--surface-1)]/[0.06]">
                     <span className="font-mono-tabular font-semibold">
                       {tk.registration_no} · {tk.driver_name} ({tk.capacity_litres}L)
                     </span>
@@ -714,7 +714,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                         await apiFetch(`/admin/tankers/${tk.id}`, { method: 'PATCH', body: JSON.stringify({ status: next }) });
                         await loadData();
                       }}
-                      className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#161f33] text-[11px] font-semibold cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-[11px] font-semibold cursor-pointer"
                     >
                       {tk.status}
                     </button>
@@ -737,14 +737,14 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
                       onNotify(`${j}: ${res.status} (${res.itemsProcessed})`);
                       await loadData();
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-[#161f33] hover:bg-sky-50 dark:hover:bg-sky-950/30 text-[11px] font-mono-tabular font-semibold cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-2)] dark:bg-[var(--surface-2)] hover:bg-[var(--status-info-bg)] dark:hover:bg-sky-950/30 text-[11px] font-mono-tabular font-semibold cursor-pointer"
                   >
                     Run {j}
                   </button>
                 ))}
               </div>
               {jobRuns.length > 0 && (
-                <div className="text-[11px] font-mono-tabular text-slate-500 max-h-24 panel-scroll space-y-0.5">
+                <div className="text-[11px] font-mono-tabular text-[var(--text-muted)] max-h-24 panel-scroll space-y-0.5">
                   {jobRuns.slice(0, 6).map((jr) => (
                     <div key={jr.id}>
                       {jr.job_name} · {jr.status} · items={jr.items_processed} · {formatDate(jr.started_at)}
@@ -764,7 +764,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
             <select
               value={roleTargetUserId}
               onChange={(e) => setRoleTargetUserId(e.target.value)}
-              className="w-full min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-sm"
+              className="w-full min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-sm"
             >
               {adminUsers.map((u) => (
                 <option key={String(u.id)} value={String(u.id)}>
@@ -775,7 +775,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
             <select
               value={roleTargetRole}
               onChange={(e) => setRoleTargetRole(e.target.value as UserRole)}
-              className="w-full min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-sm"
+              className="w-full min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-sm"
             >
               <option value="citizen">citizen</option>
               <option value="worker">worker</option>
@@ -785,7 +785,7 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
             </select>
             <button
               type="submit"
-              className="w-full min-h-10 rounded-xl bg-[#0F3D5E] hover:bg-[#134e78] text-white text-xs font-semibold cursor-pointer"
+              className="w-full min-h-10 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold cursor-pointer"
             >
               {t('common.save')}
             </button>
@@ -796,19 +796,19 @@ export const OperationsConsole: React.FC<OperationsConsoleProps> = ({ user, onRe
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {Object.entries(configDraft).map(([key, value]) => (
                 <label key={key} className="space-y-1 text-xs">
-                  <span className="font-mono-tabular text-slate-500 dark:text-slate-400">{key}</span>
+                  <span className="font-mono-tabular text-[var(--text-muted)]">{key}</span>
                   <input
                     type="text"
                     value={value}
                     onChange={(e) => setConfigDraft((prev) => ({ ...prev, [key]: e.target.value }))}
-                    className="w-full min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-sm font-mono-tabular"
+                    className="w-full min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-sm font-mono-tabular"
                   />
                 </label>
               ))}
             </div>
             <button
               type="submit"
-              className="min-h-10 px-5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer"
+              className="min-h-10 px-5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary)] text-white text-xs font-semibold cursor-pointer"
             >
               {t('common.save')}
             </button>

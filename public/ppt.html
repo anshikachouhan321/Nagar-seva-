@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NagarSeva — Team Bug Mafia Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #070d24;
+        --surface: rgba(15, 27, 61, 0.84);
+        --border: rgba(255, 255, 255, 0.16);
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --saffron: #ff9933;
+        --green: #138808;
+        --green-bright: #22c55e;
+        --cyan: #38bdf8;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .tricolor {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        z-index: 50;
+        background: linear-gradient(90deg, #ff9933 0%, #ff9933 33%, #ffffff 33%, #ffffff 66%, #138808 66%, #138808 100%);
+      }
+
+      /* Blurred Rotating Ashoka Chakra Backdrop */
+      @keyframes chakraSpin {
+        from { transform: translate(-50%, -50%) rotate(0deg); }
+        to { transform: translate(-50%, -50%) rotate(360deg); }
+      }
+      .chakra-bg {
+        position: fixed;
+        top: 50%; left: 50%;
+        width: 720px; height: 720px;
+        color: #ff9933;
+        opacity: 0.12;
+        filter: blur(6px);
+        pointer-events: none;
+        animation: chakraSpin 60s linear infinite;
+        z-index: 0;
+      }
+
+      /* Deck Stage & Crazy 3D Slide Transitions */
+      .deck {
+        position: relative;
+        width: 100%;
+        height: 100dvh;
+        perspective: 1400px;
+        z-index: 1;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: 48px 56px 76px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(8%) scale(0.92) rotateY(-10deg);
+        filter: blur(6px);
+        transition:
+          opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
+          filter 520ms ease;
+      }
+
+      .slide.is-prev {
+        transform: translateX(-8%) scale(0.92) rotateY(10deg);
+      }
+
+      .slide.is-active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(0) scale(1) rotateY(0deg);
+        filter: blur(0);
+      }
+
+      .slide-inner {
+        max-width: 1140px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      /* Staggered child entrances when slide activates */
+      .slide .stagger {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+        transition: opacity 480ms ease-out, transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .slide.is-active .stagger { opacity: 1; transform: translateY(0) scale(1); }
+      .slide.is-active .d1 { transition-delay: 80ms; }
+      .slide.is-active .d2 { transition-delay: 160ms; }
+      .slide.is-active .d3 { transition-delay: 240ms; }
+      .slide.is-active .d4 { transition-delay: 320ms; }
+
+      .kicker {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--saffron);
+      }
+
+      h1, h2 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        margin: 0;
+        letter-spacing: -0.025em;
+        line-height: 1.08;
+      }
+
+      h1 { font-size: clamp(34px, 5vw, 64px); }
+      h2 { font-size: clamp(28px, 3.8vw, 48px); }
+
+      .sub {
+        font-size: clamp(14px, 1.5vw, 18px);
+        color: var(--muted);
+        max-width: 780px;
+        line-height: 1.55;
+        margin: 0;
+      }
+
+      .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+      .card {
+        background: var(--surface);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        transition: transform 240ms ease, border-color 240ms ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--saffron);
+      }
+
+      .card-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        margin: 0 0 8px;
+      }
+
+      .card-body {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        border: 1px solid rgba(255, 153, 51, 0.45);
+        color: var(--saffron);
+        background: rgba(255, 153, 51, 0.1);
+        margin-bottom: 10px;
+      }
+
+      .avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 800;
+        font-size: 18px;
+        color: #070d24;
+        background: linear-gradient(135deg, #ff9933, #ffd280);
+        margin-bottom: 12px;
+      }
+
+      .stat-big {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 800;
+        font-size: 32px;
+        color: var(--green-bright);
+        margin-bottom: 6px;
+      }
+
+      .tech-tag {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        background: rgba(56, 189, 248, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #bae6fd;
+        margin: 4px 4px 0 0;
+      }
+
+      /* Controls Bar */
+      .controls {
+        position: fixed;
+        bottom: 16px;
+        left: 24px;
+        right: 24px;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .progress-track {
+        flex: 1;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #ff9933, #22c55e);
+        transition: width 350ms ease;
+      }
+
+      .btn {
+        background: rgba(15, 27, 61, 0.9);
+        color: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn:hover { border-color: var(--saffron); color: var(--saffron); }
+
+      @media (max-width: 900px) {
+        .slide { padding: 32px 18px 72px; overflow-y: auto; justify-content: flex-start; }
+        .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      }
+
+      @media print {
+        html, body { overflow: visible; height: auto; }
+        .slide { position: relative; opacity: 1 !important; transform: none !important; filter: none !important; page-break-after: always; min-height: 100vh; }
+        .controls { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tricolor"></div>
+    <svg class="chakra-bg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="2" />
+      <circle cx="100" cy="100" r="20" stroke="currentColor" stroke-width="2" />
+      <g id="spokes" stroke="currentColor" stroke-width="1.5"></g>
+    </svg>
+
+    <main class="deck" id="deck">
+      <!-- SLIDE 1: TEAM BUG MAFIA -->
+      <section class="slide is-active">
+        <div class="slide-inner">
+          <div class="kicker stagger d1">Hackathon Pitch · Team Bug Mafia</div>
+          <h1 class="stagger d2">
+            NagarSeva <span style="color: var(--saffron)">Civic Platform</span>
+          </h1>
+          <p class="sub stagger d3">
+            Transforming municipal grievance resolution and water crisis management into an inclusive, proof-verified, and engaging civic platform for every Indian citizen.
+          </p>
+          <div class="grid-4 stagger d4">
+            <div class="card">
+              <div class="avatar">AU</div>
+              <div class="card-title">Aditya Upadhaya</div>
+              <p class="card-body">Full-Stack Architecture, Realtime Engine &amp; Cloud Deployment</p>
+            </div>
+            <div class="card">
+              <div class="avatar">NJ</div>
+              <div class="card-title">Nitisha Joshi</div>
+              <p class="card-body">AI Voice Pipeline, 8-Language Localization &amp; Accessibility</p>
+            </div>
+            <div class="card">
+              <div class="avatar">MJ</div>
+              <div class="card-title">Manyata Jaiswal</div>
+              <p class="card-body">Water Crisis Index, Smart Tanker Pooling &amp; GIS Mapping</p>
+            </div>
+            <div class="card">
+              <div class="avatar">AC</div>
+              <div class="card-title">Anshika Chouhan</div>
+              <p class="card-body">UI/UX Systems, Gamification Mechanics &amp; QA Testing</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: THE PROBLEM -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="kicker stagger d1">01 · The Problem</div>
+          <h2 class="stagger d2">Why current civic portals fail citizens</h2>
+          <div class="grid-3 stagger d3">
+            <div class="card">
+              <span class="pill">Literacy &amp; Age Barrier</span>
+              <div class="card-title">Illiterate &amp; Senior Citizens Left Behind</div>
+              <p class="card-body">
+                English-only forms, tiny inputs, and multi-step CAPTCHAs lock out non-literate residents and senior citizens who rely on regional speech or basic feature phones.
+              </p>
+            </div>
+            <div class="card">
+              <span class="pill">Zero Engagement</span>
+              <div class="card-title">Boring Portals &amp; Fake Closures</div>
+              <p class="card-body">
+                Legacy municipal sites fail to capture citizen attention. Tickets disappear into black holes or get marked "Resolved" without any physical repair proof.
+              </p>
+            </div>
+            <div class="card">
+              <span class="pill">Water Crisis Chaos</span>
+              <div class="card-title">Unplanned Tanker Dispatch</div>
+              <p class="card-body">
+                Adjacent households order separate water tankers manually, causing duplicate trips, dry wards, delayed emergency deliveries, and zero crisis forecasting.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: THE SOLUTION -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="kicker stagger d1">02 · Our Solution</div>
+          <h2 class="stagger d2">Inclusive, Proof-Locked &amp; Playable Governance</h2>
+          <div class="grid-2 stagger d3">
+            <div class="card">
+              <span class="pill">Zero-Literacy Access</span>
+              <div class="card-title">8-Language Voice AI, IVR &amp; SMS</div>
+              <p class="card-body">
+                Speak in Hindi, Marathi, Tamil, Telugu, Bengali, Gujarati, Punjabi, or English—or dial our toll-free IVR / send a simple SMS keyword (`COMPLAINT`, `STATUS`, `TANKER`).
+              </p>
+            </div>
+            <div class="card">
+              <span class="pill">Attention &amp; Trust</span>
+              <div class="card-title">Gamified Engagement + No Fake Closures</div>
+              <p class="card-body">
+                Civic XP, Badges, Streaks &amp; Podium Leaderboards keep citizens engaged, while workers must upload 75m-geofenced "After" photos verified by the citizen before closing.
+              </p>
+            </div>
+            <div class="card">
+              <span class="pill">Water USP</span>
+              <div class="card-title">Smart Tanker Pooling &amp; Crisis Index</div>
+              <p class="card-body">
+                Auto-clusters orders within 500m &amp; 2-hour windows into optimal multi-stop trips while emergency requests bypass batching immediately.
+              </p>
+            </div>
+            <div class="card">
+              <span class="pill">Unified Roles</span>
+              <div class="card-title">Citizen, Field Worker &amp; Admin Desks</div>
+              <p class="card-body">
+                Dedicated role-aware workflows with live SLA countdowns, automatic ward/department routing, and escalation trails.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: FEASIBILITY & VIABILITY -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="kicker stagger d1">03 · Feasibility &amp; Viability</div>
+          <h2 class="stagger d2">Built for real Indian municipalities at near-zero cost</h2>
+          <div class="grid-3 stagger d3">
+            <div class="card">
+              <div class="stat-big">₹0 Core</div>
+              <div class="card-title">Open-Source &amp; Free-Tier Stack</div>
+              <p class="card-body">
+                Uses Open-Meteo Weather/AQI, OpenStreetMap/Nominatim, OSRM routing, Web Speech API, and SQLite/PostgreSQL—avoiding expensive SaaS lock-in.
+              </p>
+            </div>
+            <div class="card">
+              <div class="stat-big">100% Reach</div>
+              <div class="card-title">Smartphones + Feature Phones</div>
+              <p class="card-body">
+                Installable PWA/WebAPK with offline draft sync for smartphones, plus IVR voice calls &amp; SMS commands for basic keypad phones.
+              </p>
+            </div>
+            <div class="card">
+              <div class="stat-big">40% Less</div>
+              <div class="card-title">Fuel &amp; Tanker Trip Savings</div>
+              <p class="card-body">
+                500m lane clustering turns 3–4 isolated tanker trips into 1 pooled route, paying for municipal deployment from day one.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: TECHNOLOGY APPROACH & TECH STACK -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="kicker stagger d1">04 · Technology Approach</div>
+          <h2 class="stagger d2">Full-Stack Architecture &amp; Security</h2>
+          <div class="grid-3 stagger d3">
+            <div class="card">
+              <span class="pill">Frontend</span>
+              <div class="card-title">Vibrant Indian-Flag UI</div>
+              <div>
+                <span class="tech-tag">React 19</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">Vite 8 + PWA</span>
+                <span class="tech-tag">Tailwind CSS</span>
+                <span class="tech-tag">Leaflet Maps</span>
+                <span class="tech-tag">Web Audio API</span>
+              </div>
+            </div>
+            <div class="card">
+              <span class="pill">Backend &amp; Realtime</span>
+              <div class="card-title">API, Jobs &amp; Live Tracking</div>
+              <div>
+                <span class="tech-tag">Node.js + Express</span>
+                <span class="tech-tag">WebSockets + SSE</span>
+                <span class="tech-tag">11 Scheduled Jobs</span>
+                <span class="tech-tag">OSRM Clustering</span>
+                <span class="tech-tag">HMAC Webhooks</span>
+              </div>
+            </div>
+            <div class="card">
+              <span class="pill">Data, Security &amp; AI</span>
+              <div class="card-title">Hardened Civic Data</div>
+              <div>
+                <span class="tech-tag">SQLite / PostgreSQL</span>
+                <span class="tech-tag">DB Proof Trigger</span>
+                <span class="tech-tag">AES-256-GCM KYC</span>
+                <span class="tech-tag">Gemini Vision AI</span>
+                <span class="tech-tag">8-Lang i18n</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: IMPACTS & BENEFITS -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="kicker stagger d1">05 · Impacts &amp; Benefits</div>
+          <h2 class="stagger d2">Measurable transformation for cities &amp; citizens</h2>
+          <div class="grid-2 stagger d3">
+            <div class="card">
+              <div class="stat-big">Zero Fake Closures</div>
+              <div class="card-title">Verified Physical Accountability</div>
+              <p class="card-body">
+                Database triggers + 75m GPS checks + citizen confirmation ensure no ticket closes without real ground repair.
+              </p>
+            </div>
+            <div class="card">
+              <div class="stat-big">8 Languages</div>
+              <div class="card-title">Dignity for Seniors &amp; Non-Literate Users</div>
+              <p class="card-body">
+                Regional voice input, read-aloud responses, and 1-tap SOS/IVR remove every digital barrier.
+              </p>
+            </div>
+            <div class="card">
+              <div class="stat-big">Smart Water</div>
+              <div class="card-title">Crisis Prevention &amp; Fair Supply</div>
+              <p class="card-body">
+                Ward-level Water Crisis Index (WCI) highlights drought &amp; groundwater stress before taps run dry.
+              </p>
+            </div>
+            <div class="card">
+              <div class="stat-big">Higher Civic Pride</div>
+              <div class="card-title">Community Co-Op Governance</div>
+              <p class="card-body">
+                +1 Mushroom/Priority boosts, XP, and Hero Leaderboards turn passive complainers into active city builders.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: USP & FUTURE SCOPE -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="kicker stagger d1">06 · USP &amp; Future Scope</div>
+          <h2 class="stagger d2">Why NagarSeva Wins &amp; Where We Go Next</h2>
+          <div class="grid-2 stagger d3">
+            <div class="card" style="border-color: rgba(255, 153, 51, 0.55)">
+              <span class="pill">Unique Selling Propositions (USP)</span>
+              <ul class="card-body" style="padding-left: 18px; display: grid; gap: 8px">
+                <li><strong>Proof-Locked Resolution:</strong> 75m GPS + Timestamp + Gemini Vision + Citizen Confirmation.</li>
+                <li><strong>Smart Water Tanker Pooling:</strong> 500m ward batching + live driver tracking + crisis map.</li>
+                <li><strong>Engaging Civic UX:</strong> Vibrant Indian-flag theme, Snapchat-style live avatars, XP &amp; Leaderboards.</li>
+                <li><strong>Omnichannel Access:</strong> Web/PWA, Voice AI, Toll-Free IVR, and SMS keywords.</li>
+              </ul>
+            </div>
+            <div class="card" style="border-color: rgba(34, 197, 94, 0.55)">
+              <span class="pill" style="color: #22c55e; border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.1)">Future Scope</span>
+              <ul class="card-body" style="padding-left: 18px; display: grid; gap: 8px">
+                <li><strong>Live Govt APIs:</strong> DigiLocker/API Setu eKYC, Bhashini Indic voice &amp; DLT MSG91 SMS.</li>
+                <li><strong>IoT &amp; Smart Sensors:</strong> Automated reservoir &amp; borewell telemetry feeding WCI in real time.</li>
+                <li><strong>Multi-City Municipal SaaS:</strong> Plug-and-play ward onboarding for Tier-2 &amp; Tier-3 Indian cities.</li>
+                <li><strong>Reward Partnerships:</strong> Redeem Civic Coins for metro passes, utility rebates &amp; local perks.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="stagger d4" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-top: 6px">
+            <span style="font-size: 13px; color: var(--muted)">Team Bug Mafia · Thank You!</span>
+            <div style="display: flex; gap: 10px">
+              <a href="/" class="btn" style="text-decoration: none; border-color: var(--saffron); color: var(--saffron)">Launch Live App →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="controls">
+      <button type="button" class="btn" id="prevBtn">← Prev</button>
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+      <span id="counter" style="font-size: 12px; font-weight: 700; color: var(--muted)">1 / 7</span>
+      <button type="button" class="btn" id="nextBtn">Next →</button>
+      <button type="button" class="btn" id="fsBtn">Fullscreen (F)</button>
+    </div>
+
+    <script>
+      (function () {
+        const spokes = document.getElementById('spokes');
+        for (let i = 0; i < 24; i++) {
+          const a = (i * 15 * Math.PI) / 180;
+          const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          l.setAttribute('x1', (100 + 20 * Math.cos(a)).toFixed(1));
+          l.setAttribute('y1', (100 + 20 * Math.sin(a)).toFixed(1));
+          l.setAttribute('x2', (100 + 90 * Math.cos(a)).toFixed(1));
+          l.setAttribute('y2', (100 + 90 * Math.sin(a)).toFixed(1));
+          spokes.appendChild(l);
+        }
+
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const progress = document.getElementById('progress');
+        const counter = document.getElementById('counter');
+        let idx = 0;
+
+        function go(next) {
+          idx = Math.max(0, Math.min(slides.length - 1, next));
+          slides.forEach((s, i) => {
+            s.classList.toggle('is-active', i === idx);
+            s.classList.toggle('is-prev', i < idx);
+          });
+          progress.style.width = `${((idx + 1) / slides.length) * 100}%`;
+          counter.textContent = `${idx + 1} / ${slides.length}`;
+        }
+
+        document.getElementById('prevBtn').addEventListener('click', () => go(idx - 1));
+        document.getElementById('nextBtn').addEventListener('click', () => go(idx + 1));
+        document.getElementById('fsBtn').addEventListener('click', () => {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(idx + 1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+          else if (e.key.toLowerCase() === 'f') {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+            else document.exitFullscreen?.();
+          }
+        });
+
+        let touchX = 0;
+        window.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+        window.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - touchX;
+          if (dx < -40) go(idx + 1);
+          else if (dx > 40) go(idx - 1);
+        }, { passive: true });
+
+        go(0);
+      })();
+    </script>
+  </body>
+</html>

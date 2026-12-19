@@ -42,10 +42,10 @@ interface ComplaintDetailPayload {
 }
 
 const PRIORITY_DOT: Record<string, string> = {
-  critical: 'bg-rose-500',
-  high: 'bg-amber-500',
-  medium: 'bg-sky-500',
-  low: 'bg-emerald-500',
+  critical: 'bg-[var(--status-danger)]',
+  high: 'bg-[var(--status-warning)]',
+  medium: 'bg-[var(--status-info)]',
+  low: 'bg-[var(--status-success)]',
 };
 
 export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
@@ -359,7 +359,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                 </div>
                 <span className="font-display font-bold">{formatNumber(myGamif.points)} XP</span>
               </div>
-              <span className="font-bold text-[#D97706]">Streak: {formatNumber(myGamif.current_streak)}d</span>
+              <span className="font-bold text-[var(--status-warning)]">Streak: {formatNumber(myGamif.current_streak)}d</span>
             </div>
           )}
 
@@ -383,14 +383,14 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
       <div className="surface-card rounded-2xl p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="text-lg font-bold tracking-tight">{t('complaints.title')}</h1>
-          <span className="text-xs font-mono-tabular text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-mono-tabular text-[var(--text-muted)]">
             {formatNumber(total)}
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           <label className="relative lg:col-span-2 block">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
@@ -399,7 +399,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                 setSearch(e.target.value);
               }}
               placeholder={t('complaints.search_placeholder')}
-              className="w-full min-h-10 pl-9 pr-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-sm"
+              className="w-full min-h-10 pl-9 pr-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-sm"
             />
           </label>
 
@@ -409,7 +409,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
               setPage(1);
               setCategoryId(e.target.value);
             }}
-            className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-sm"
+            className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-sm"
           >
             <option value="all">{t('complaints.filter_all_cat')}</option>
             {categories.map((cat) => (
@@ -425,7 +425,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
               setPage(1);
               setWardId(e.target.value);
             }}
-            className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-sm"
+            className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-sm"
           >
             <option value="all">{t('complaints.filter_all_ward')}</option>
             {wards.map((w) => (
@@ -442,7 +442,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                 setPage(1);
                 setStatus(e.target.value);
               }}
-              className="w-1/2 min-h-10 px-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-sm"
+              className="w-1/2 min-h-10 px-2.5 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-sm"
             >
               <option value="all">{t('complaints.filter_all_status')}</option>
               {['submitted', 'assigned', 'in_progress', 'citizen_verification', 'resolved', 'reopened', 'escalated'].map(
@@ -456,7 +456,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="w-1/2 min-h-10 px-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-sm"
+              className="w-1/2 min-h-10 px-2.5 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-sm"
             >
               <option value="priority">{t('complaints.sort_priority')}</option>
               <option value="supporters">{t('complaints.sort_supporters')}</option>
@@ -475,7 +475,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                 setDepartmentId(e.target.value);
               }}
               aria-label="Department"
-              className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs"
+              className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs"
             >
               <option value="all">All Departments</option>
               {departments.map((d) => (
@@ -490,7 +490,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                 setAreaFilter(e.target.value);
               }}
               placeholder="Filter City / Area..."
-              className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs"
+              className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs"
             />
             <input
               type="date"
@@ -500,7 +500,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                 setDateFrom(e.target.value);
               }}
               aria-label="From Date"
-              className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs"
+              className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs"
             />
             <input
               type="date"
@@ -510,7 +510,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                 setDateTo(e.target.value);
               }}
               aria-label="To Date"
-              className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] text-xs"
+              className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] text-xs"
             />
           </div>
         )}
@@ -533,27 +533,27 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                 className="surface-card surface-interactive rounded-2xl p-4 flex flex-col justify-between gap-3"
               >
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
                     <div className="flex items-center gap-2 min-w-0 truncate">
-                      <span className={`w-2 h-2 rounded-full shrink-0 ${PRIORITY_DOT[c.priority_band] || 'bg-sky-500'}`} />
-                      <span className="font-mono-tabular font-semibold text-slate-800 dark:text-slate-200">
+                      <span className={`w-2 h-2 rounded-full shrink-0 ${PRIORITY_DOT[c.priority_band] || 'bg-[var(--status-info)]'}`} />
+                      <span className="font-mono-tabular font-semibold text-[var(--text-primary)]">
                         {c.ticket_id}
                       </span>
                       <span>·</span>
                       <span className="truncate">{c.ward_name}</span>
                     </div>
-                    <span className="font-mono-tabular font-bold text-slate-700 dark:text-slate-200 shrink-0">
+                    <span className="font-mono-tabular font-bold text-[var(--text-secondary)] shrink-0">
                       {formatNumber(c.priority_score)}
                     </span>
                   </div>
 
                   <h3 className="font-bold text-base leading-snug">{displayTitle}</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">{displayDesc}</p>
+                  <p className="text-sm text-[var(--text-secondary)] line-clamp-2">{displayDesc}</p>
 
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-muted)]">
                     <span>{c.category_key ? t(c.category_key) : c.category_name}</span>
                     <span>·</span>
-                    <span className="font-semibold text-sky-700 dark:text-sky-400">{t(`status.${c.status}`)}</span>
+                    <span className="font-semibold text-[var(--status-info)]">{t(`status.${c.status}`)}</span>
                     <span>·</span>
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="w-3 h-3" />
@@ -562,7 +562,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
+                <div className="pt-2 border-t border-[var(--border-subtle)] dark:border-[var(--surface-1)]/[0.06] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     {isWorker && c.status === 'assigned' && (
                       <button
@@ -579,7 +579,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                             onNotify(err instanceof Error ? err.message : t('common.error_generic'));
                           }
                         }}
-                        className="min-h-10 px-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-semibold cursor-pointer"
+                        className="min-h-10 px-3 rounded-xl bg-[var(--status-warning)] text-[var(--text-primary)] text-xs font-semibold cursor-pointer"
                       >
                         Accept / Start
                       </button>
@@ -588,16 +588,16 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                       type="button"
                       onClick={() => handleSupport(c)}
                       disabled={Boolean(c.userSupported)}
-                      className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161f33] hover:bg-sky-50 dark:hover:bg-sky-950/40 disabled:opacity-65 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 bg-[var(--surface-2)] dark:bg-[var(--surface-2)] hover:bg-[var(--status-info-bg)] dark:hover:bg-sky-950/40 disabled:opacity-65 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <ThumbsUp className="w-3.5 h-3.5 text-sky-600" />
+                      <ThumbsUp className="w-3.5 h-3.5 text-[var(--status-info)]" />
                       <span>{c.userSupported ? t('complaints.supported_btn') : t('complaints.support_btn')}</span>
                       <span className="tabular-nums">({formatNumber(c.supporters_count)})</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => handleTranslate(c)}
-                      className="min-h-10 px-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-[#161f33] text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
+                      className="min-h-10 px-2.5 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 hover:bg-[var(--surface-2)] dark:hover:bg-[var(--surface-2)] text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Languages className="w-3.5 h-3.5" />
                       {t('complaints.translate_btn')}
@@ -607,7 +607,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectTicket(c.id)}
-                    className="min-h-10 px-3 rounded-xl bg-[#0F3D5E] hover:bg-[#134e78] text-white text-xs font-semibold cursor-pointer"
+                    className="min-h-10 px-3 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold cursor-pointer"
                   >
                     {c.status === 'citizen_verification' ? t('complaints.verify_btn') : t('complaints.track_btn')}
                   </button>
@@ -625,7 +625,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
             type="button"
             disabled={page <= 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="min-h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold disabled:opacity-40 cursor-pointer"
+            className="min-h-10 px-4 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold disabled:opacity-40 cursor-pointer"
           >
             {t('complaints.prev')}
           </button>
@@ -636,7 +636,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
             type="button"
             disabled={page >= totalPages}
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="min-h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold disabled:opacity-40 cursor-pointer"
+            className="min-h-10 px-4 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold disabled:opacity-40 cursor-pointer"
           >
             {t('complaints.next')}
           </button>
@@ -645,11 +645,11 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
 
       {/* Ticket Detail & Timeline Modal */}
       {selectedTicketId && detail && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-          <div className="w-full max-w-2xl max-h-[90dvh] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col overflow-hidden shadow-2xl">
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div className="fixed inset-0 z-50 bg-[var(--bg-canvas)]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+          <div className="w-full max-w-2xl max-h-[90dvh] rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-1)] flex flex-col overflow-hidden shadow-2xl">
+            <div className="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
               <div>
-                <div className="text-xs font-mono-tabular font-bold text-sky-700 dark:text-sky-400">
+                <div className="text-xs font-mono-tabular font-bold text-[var(--status-info)]">
                   {detail.complaint.ticket_id} · {t(`status.${detail.complaint.status}`)}
                 </div>
                 <h2 className="text-base sm:text-lg font-bold">{detail.complaint.title}</h2>
@@ -657,25 +657,25 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectTicket(null)}
-                className="min-w-10 min-h-10 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center cursor-pointer"
+                className="min-w-10 min-h-10 rounded-xl border border-[var(--border-subtle)] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="panel-scroll p-5 space-y-4">
-              <p className="text-sm text-slate-700 dark:text-slate-300">{detail.complaint.description}</p>
+              <p className="text-sm text-[var(--text-secondary)]">{detail.complaint.description}</p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 space-y-1">
-                  <div className="text-slate-500 flex items-center gap-1">
+                <div className="rounded-xl bg-[var(--surface-2)] p-3 space-y-1">
+                  <div className="text-[var(--text-muted)] flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
                     {t('track.sla_due')}
                   </div>
                   <div className="font-semibold font-mono-tabular">{formatDate(detail.complaint.sla_due_at)}</div>
                 </div>
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 space-y-1">
-                  <div className="text-slate-500">{t('track.worker')}</div>
+                <div className="rounded-xl bg-[var(--surface-2)] p-3 space-y-1">
+                  <div className="text-[var(--text-muted)]">{t('track.worker')}</div>
                   <div className="font-semibold">
                     {detail.complaint.worker_name || '—'} {detail.complaint.worker_phone ? `· ${detail.complaint.worker_phone}` : ''}
                   </div>
@@ -683,29 +683,29 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
               </div>
 
               {detail.complaint.delay_reason && (
-                <div className="rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 p-3 text-xs">
+                <div className="rounded-xl bg-[var(--status-warning-bg)] border border-[var(--status-warning)]/50 p-3 text-xs">
                   <span className="font-semibold">{t('track.delay_reason')}: </span>
                   {detail.complaint.delay_reason}
                 </div>
               )}
 
               {detail.proof && (
-                <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-2.5">
+                <div className="rounded-xl border border-[var(--border-subtle)] p-3.5 space-y-2.5">
                   <div className="flex items-center justify-between text-xs font-semibold">
                     <span className="inline-flex items-center gap-1.5">
-                      <Camera className="w-4 h-4 text-teal-600" />
+                      <Camera className="w-4 h-4 text-[var(--accent-primary)]" />
                       {t('track.proof_title')}
                     </span>
-                    <span className="font-mono-tabular text-teal-700 dark:text-teal-400">
+                    <span className="font-mono-tabular text-[var(--accent-primary)]">
                       {detail.proof.distance_meters}m
                     </span>
                   </div>
                   <img
                     src={detail.proof.photo_data_url}
                     alt={t('track.proof_title')}
-                    className="w-full max-h-56 object-cover rounded-xl border border-slate-200 dark:border-slate-700"
+                    className="w-full max-h-56 object-cover rounded-xl border border-[var(--border-subtle)]"
                   />
-                  <div className="text-xs text-slate-500">{detail.proof.ai_advisory_verdict}</div>
+                  <div className="text-xs text-[var(--text-muted)]">{detail.proof.ai_advisory_verdict}</div>
                 </div>
               )}
 
@@ -770,7 +770,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                       type="button"
                       disabled={finishingTask}
                       onClick={handleWorkerFinish}
-                      style={{ backgroundColor: 'var(--success)', color: '#ffffff' }}
+                      style={{ backgroundColor: 'var(--success)', color: 'var(--text-on-accent)' }}
                       className="w-full btn-game text-sm"
                     >
                       <CheckCircle2 className="w-4 h-4" />
@@ -781,7 +781,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
 
               {/* Citizen Verification Action */}
               {detail.complaint.status === 'citizen_verification' && (
-                <div className="rounded-xl border border-teal-300 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/30 p-4 space-y-3">
+                <div className="rounded-xl border border-[var(--accent-primary)] bg-[var(--accent-soft)]/70 p-4 space-y-3">
                   <div className="text-sm font-bold">{t('complaints.verify_btn')}</div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-medium">{t('track.rate_label')}:</span>
@@ -801,13 +801,13 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                     value={verifyComment}
                     onChange={(e) => setVerifyComment(e.target.value)}
                     placeholder={t('wizard.issue_desc')}
-                    className="w-full min-h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                    className="w-full min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-1)] text-sm"
                   />
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => handleVerifyClosure(true)}
-                      className="min-h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-10 px-4 rounded-xl bg-[var(--status-success)] hover:bg-[var(--status-success)] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       {t('track.confirm_yes')}
@@ -815,7 +815,7 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleVerifyClosure(false)}
-                      className="min-h-10 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-10 px-4 rounded-xl bg-[var(--status-danger)] hover:bg-[var(--status-danger)] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <RotateCcw className="w-4 h-4" />
                       {t('track.confirm_no')}
@@ -826,15 +826,15 @@ export const ComplaintsView: React.FC<ComplaintsViewProps> = ({
 
               {/* Timeline Events */}
               <div className="space-y-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">{t('track.timeline')}</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">{t('track.timeline')}</h3>
                 <div className="space-y-2">
                   {detail.events.map((ev) => (
                     <div
                       key={ev.id}
-                      className="flex items-center justify-between text-xs border-b border-slate-100 dark:border-slate-800 pb-2"
+                      className="flex items-center justify-between text-xs border-b border-[var(--border-subtle)] pb-2"
                     >
                       <span className="font-semibold capitalize">{ev.event_type.replace(/_/g, ' ')}</span>
-                      <span className="font-mono-tabular text-slate-500">{formatDate(ev.created_at)}</span>
+                      <span className="font-mono-tabular text-[var(--text-muted)]">{formatDate(ev.created_at)}</span>
                     </div>
                   ))}
                 </div>

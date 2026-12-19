@@ -216,7 +216,7 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
             onClick={() => setSpeakReplies((v) => !v)}
             title={t('ai.voice_reply')}
             className={`min-h-9 px-2.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
-              speakReplies ? 'bg-[#0E7C66] text-white' : 'bg-[#12384C] text-slate-300'
+              speakReplies ? 'bg-[#0E7C66] text-white' : 'bg-[#12384C] text-[var(--text-secondary)]'
             }`}
           >
             {speakReplies ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -307,7 +307,7 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
                   });
                   onClose();
                 }}
-                className="mt-2 min-h-10 px-4 rounded-xl bg-[#D97706] border-b-4 border-[#92400E] text-white text-xs font-bold cursor-pointer"
+                className="mt-2 min-h-10 px-4 rounded-xl bg-[var(--status-warning)] border-b-4 border-[#92400E] text-white text-xs font-bold cursor-pointer"
               >
                 {t('ai.confirm_file')}
               </button>

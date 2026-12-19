@@ -10,6 +10,7 @@ import {
   Mic,
   Monitor,
   Moon,
+  Palette,
   PanelLeftClose,
   PanelLeftOpen,
   ShieldAlert,
@@ -39,31 +40,11 @@ import { ProfileAndGamificationView } from './components/ProfileAndGamificationV
 import { SosDrawer } from './components/SosDrawer';
 import { AiAssistantDrawer } from './components/AiAssistantDrawer';
 import { ApkInstallModal } from './components/ApkInstallModal';
+import { ThemeStudioModal } from './components/ThemeStudioModal';
+import { ThemeProvider, useTheme } from './lib/theme';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { CivicWheelMark } from './components/ui/GameUI';
 import { playSosWarning, playTap, unlockAudio } from './lib/sound';
-
-type ThemeMode = 'light' | 'dark' | 'system';
-
-function readInitialThemeMode(): ThemeMode {
-  try {
-    const v = localStorage.getItem('nagarseva_theme');
-    if (v === 'light' || v === 'dark' || v === 'system') return v;
-  } catch {
-    // ignore
-  }
-  return 'light';
-}
-
-function resolveDark(mode: ThemeMode): boolean {
-  if (mode === 'dark') return true;
-  if (mode === 'light') return false;
-  try {
-    return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  } catch {
-    return false;
-  }
-}
 
 function readInitialSidebarCollapsed(): boolean {
   try {
@@ -85,8 +66,8 @@ const ShellInner: React.FC = () => {
   const isOnline = useOnlineStatus();
   const { isInstallable, install } = usePWAInstall();
 
-  const [themeMode, setThemeMode] = useState<ThemeMode>(readInitialThemeMode);
-  const dark = resolveDark(themeMode);
+  const { mode: themeMode, dark, setMode: setThemeMode } = useTheme();
+  const [themeStudioOpen, setThemeStudioOpen] = useState(false);
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(readInitialSidebarCollapsed);
   const [activeTab, setActiveTab] = useState<AppTab>('home');
@@ -175,15 +156,6 @@ const ShellInner: React.FC = () => {
     return () => window.removeEventListener('pointerdown', onFirstTap);
   }, []);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark);
-    try {
-      localStorage.setItem('nagarseva_theme', themeMode);
-    } catch {
-      // ignore
-    }
-  }, [dark, themeMode]);
-
   const toggleSidebar = () => {
     setSidebarCollapsed((prev) => {
       const next = !prev;
@@ -264,7 +236,6 @@ const ShellInner: React.FC = () => {
   };
 
   const roleTheme = deriveRoleTheme(user, authPortal);
-  const dataTheme = dark ? 'dark' : 'light';
 
   const navItems: Array<{ id: AppTab; key: string; icon: React.ComponentType<{ className?: string }> }> =
     user?.role === 'worker'
@@ -302,12 +273,12 @@ const ShellInner: React.FC = () => {
   return (
     <div
       data-role={roleTheme}
-      data-theme={dataTheme}
       className={
         phoneFrame
-          ? 'h-[100dvh] w-full bg-[#101316] flex items-center justify-center p-4 overflow-hidden'
+          ? 'h-[100dvh] w-full flex items-center justify-center p-4 overflow-hidden'
           : 'h-[100dvh] w-full overflow-hidden'
       }
+      style={phoneFrame ? { backgroundColor: 'var(--bg-subtle)' } : undefined}
     >
       <div
         style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}
@@ -369,6 +340,26 @@ const ShellInner: React.FC = () => {
                 {t('topbar.offline')}
               </span>
             )}
+
+            {/* Theme Studio Trigger */}
+            <button
+              type="button"
+              onClick={() => {
+                playTap();
+                setThemeStudioOpen(true);
+              }}
+              title="Theme Studio (5 OS Themes)"
+              aria-label="Open Theme Studio"
+              style={{
+                backgroundColor: 'var(--surface-2)',
+                borderColor: 'var(--border)',
+                color: 'var(--accent)',
+              }}
+              className="h-9 px-2.5 rounded-lg border flex items-center gap-1.5 text-xs font-semibold cursor-pointer transition-colors"
+            >
+              <Palette className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">Themes</span>
+            </button>
 
             {/* Compact Segmented Theme Switch (Light / Dark / System) */}
             <div
@@ -795,6 +786,7 @@ const ShellInner: React.FC = () => {
             setActiveTab('water');
           }}
         />
+        <ThemeStudioModal open={themeStudioOpen} onClose={() => setThemeStudioOpen(false)} />
       </div>
     </div>
   );
@@ -802,8 +794,10 @@ const ShellInner: React.FC = () => {
 
 export default function App() {
   return (
-    <I18nProvider>
-      <ShellInner />
-    </I18nProvider>
+    <ThemeProvider>
+      <I18nProvider>
+        <ShellInner />
+      </I18nProvider>
+    </ThemeProvider>
   );
 }

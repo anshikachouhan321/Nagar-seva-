@@ -349,15 +349,15 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
   return (
     <div className="max-w-4xl mx-auto space-y-4 pb-6">
       {user?.account_state === 'pending_verification' && (
-        <div className="rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/90 dark:bg-amber-950/30 p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-medium text-amber-900 dark:text-amber-200">
-            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
+        <div className="rounded-xl border border-[var(--status-warning)]/60 bg-[var(--status-warning-bg)]/90 p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs font-medium text-[var(--status-warning)]">
+            <AlertTriangle className="w-4 h-4 shrink-0 text-[var(--status-warning)]" />
             <span>{t('auth.kyc_pending_banner')}</span>
           </div>
           <button
             type="button"
             onClick={onRequireAuth}
-            className="min-h-9 px-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold cursor-pointer"
+            className="min-h-9 px-3 rounded-lg bg-[var(--status-warning)] hover:bg-[var(--status-warning)] text-white text-xs font-semibold cursor-pointer"
           >
             {t('auth.kyc_submit_btn')}
           </button>
@@ -370,7 +370,7 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
           <button
             type="button"
             onClick={handleSaveDraft}
-            className="min-h-9 px-3 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-9 px-3 rounded-xl border border-[var(--border-subtle)] dark:border-[var(--surface-1)]/10 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
             {t('wizard.save_draft')}
@@ -386,8 +386,8 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
               onClick={() => setStep(s.n)}
               className={`min-h-10 px-3 rounded-xl text-xs font-semibold text-left border transition cursor-pointer ${
                 step === s.n
-                  ? 'bg-[#0F3D5E] text-white border-[#0F3D5E]'
-                  : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                  ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                  : 'bg-[var(--surface-2)] border-[var(--border-subtle)] text-[var(--text-secondary)]'
               }`}
             >
               {t(s.key)}
@@ -406,12 +406,12 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
                   onClick={() => setCategoryId(cat.id)}
                   className={`min-h-12 p-3 rounded-xl border text-left transition cursor-pointer ${
                     categoryId === cat.id
-                      ? 'border-teal-500 bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200'
-                      : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                      ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--text-primary)]'
+                      : 'border-[var(--border-subtle)] hover:bg-[var(--surface-2)] dark:hover:bg-slate-800/50'
                   }`}
                 >
                   <div className="text-sm font-semibold">{t(cat.name_key)}</div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-[var(--text-muted)]">
                     SLA: {cat.default_sla_hours}h · +{cat.base_points}
                   </div>
                 </button>
@@ -420,11 +420,11 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
 
             {subcategories.length > 0 && (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-500">{t('wizard.select_subcat')}</label>
+                <label className="text-xs font-semibold text-[var(--text-muted)]">{t('wizard.select_subcat')}</label>
                 <select
                   value={subcategory}
                   onChange={(e) => setSubcategory(e.target.value)}
-                  className="w-full min-h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                  className="w-full min-h-11 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm"
                 >
                   {subcategories.map((sc) => (
                     <option key={sc} value={sc}>
@@ -440,23 +440,23 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
         {step === 2 && (
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-500">{t('wizard.issue_title')}</label>
+              <label className="text-xs font-semibold text-[var(--text-muted)]">{t('wizard.issue_title')}</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Broken 4-inch water main near lane 3"
-                className="w-full min-h-11 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                className="w-full min-h-11 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm"
               />
             </div>
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <label className="text-xs font-semibold text-slate-500">{t('wizard.issue_desc')}</label>
+                <label className="text-xs font-semibold text-[var(--text-muted)]">{t('wizard.issue_desc')}</label>
                 <button
                   type="button"
                   onClick={handleAiPolish}
-                  className="min-h-8 px-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-8 px-2.5 rounded-lg bg-[var(--accent-soft)] text-[var(--accent-primary)] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   {t('wizard.ai_polish')}
@@ -467,7 +467,7 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe exact impact, duration, and nearby landmark..."
-                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                className="w-full p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm"
               />
             </div>
 
@@ -476,13 +476,13 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
                 type="button"
                 onClick={toggleVoiceRecording}
                 className={`min-h-10 px-3.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 cursor-pointer ${
-                  recording ? 'bg-rose-600 text-white' : 'border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800'
+                  recording ? 'bg-[var(--status-danger)] text-white' : 'border border-[var(--border-subtle)] bg-[var(--surface-2)]'
                 }`}
               >
                 {recording ? <Square className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
                 {recording ? t('wizard.voice_stop') : t('wizard.voice_record')}
               </button>
-              {voiceTranscript && <span className="text-xs text-teal-600 dark:text-teal-400">{voiceTranscript}</span>}
+              {voiceTranscript && <span className="text-xs text-[var(--accent-primary)]">{voiceTranscript}</span>}
             </div>
           </div>
         )}
@@ -490,11 +490,11 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
         {step === 3 && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-300">{t('wizard.pick_map')}</span>
+              <span className="text-xs font-medium text-[var(--text-secondary)]">{t('wizard.pick_map')}</span>
               <button
                 type="button"
                 onClick={handleUseGps}
-                className="min-h-9 px-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-9 px-3 rounded-xl bg-[var(--status-info-bg)] text-[var(--status-info)] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <LocateFixed className="w-3.5 h-3.5" />
                 {t('wizard.use_gps')}
@@ -507,7 +507,7 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
                 value={addressQuery}
                 onChange={(e) => setAddressQuery(e.target.value)}
                 placeholder="Search landmark or street (Nominatim)..."
-                className="flex-1 min-h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
+                className="flex-1 min-h-9 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-xs"
               />
               <button
                 type="button"
@@ -524,13 +524,13 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
                     // offline fallback
                   }
                 }}
-                className="min-h-9 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
+                className="min-h-9 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border-subtle)] text-xs font-semibold cursor-pointer"
               >
                 {t('wizard.search_address')}
               </button>
             </div>
             {addressResults.length > 0 && (
-              <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-1)] divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                 {addressResults.map((item, idx) => (
                   <button
                     key={idx}
@@ -541,7 +541,7 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
                       setAddress(item.display_name.slice(0, 120));
                       setAddressResults([]);
                     }}
-                    className="w-full text-left px-3 py-2 hover:bg-sky-50 dark:hover:bg-sky-950/30 cursor-pointer"
+                    className="w-full text-left px-3 py-2 hover:bg-[var(--status-info-bg)] dark:hover:bg-sky-950/30 cursor-pointer"
                   >
                     {item.display_name}
                   </button>
@@ -565,29 +565,29 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder={t('wizard.address')}
-                className="sm:col-span-2 min-h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+                className="sm:col-span-2 min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-sm"
               />
-              <div className="min-h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono-tabular flex items-center">
+              <div className="min-h-10 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] text-xs font-mono-tabular flex items-center">
                 {lat.toFixed(4)}, {lng.toFixed(4)}
               </div>
             </div>
 
             {/* Duplicate Detection Prompt */}
             {duplicates.length > 0 && (
-              <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 p-3 space-y-2">
-                <div className="text-xs font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-                  <AlertTriangle className="w-4 h-4 text-amber-600" />
+              <div className="rounded-xl border border-[var(--status-warning)]/60 bg-[var(--status-warning-bg)] p-3 space-y-2">
+                <div className="text-xs font-bold text-[var(--status-warning)] flex items-center gap-1.5">
+                  <AlertTriangle className="w-4 h-4 text-[var(--status-warning)]" />
                   {t('wizard.duplicate_warn')}
                 </div>
                 {duplicates.slice(0, 2).map((dup) => (
-                  <div key={dup.id} className="flex items-center justify-between gap-2 text-xs bg-white dark:bg-slate-900 p-2 rounded-lg">
+                  <div key={dup.id} className="flex items-center justify-between gap-2 text-xs bg-[var(--surface-1)] p-2 rounded-lg">
                     <span className="truncate">
                       <strong className="font-mono-tabular">{dup.ticket_id}</strong> · {dup.title} ({dup.distanceMeters}m)
                     </span>
                     <button
                       type="button"
                       onClick={() => onFiled(dup.id)}
-                      className="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-semibold shrink-0 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[var(--accent-primary)] text-white font-semibold shrink-0 cursor-pointer"
                     >
                       {t('complaints.track_btn')}
                     </button>
@@ -598,10 +598,10 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
 
             {/* Photo Upload (EXIF-stripped) */}
             <div className="space-y-2">
-              <div className="text-xs font-semibold text-slate-500">{t('wizard.photos_label')}</div>
+              <div className="text-xs font-semibold text-[var(--text-muted)]">{t('wizard.photos_label')}</div>
               <div className="flex flex-wrap items-center gap-2.5">
                 {images.length < 5 && (
-                  <label className="min-h-11 px-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold inline-flex items-center gap-2 cursor-pointer">
+                  <label className="min-h-11 px-4 rounded-xl border border-dashed border-[var(--border-strong)] hover:bg-[var(--surface-2)] dark:hover:bg-slate-800 text-xs font-semibold inline-flex items-center gap-2 cursor-pointer">
                     <Camera className="w-4 h-4" />
                     <Upload className="w-3.5 h-3.5" />
                     <span>{images.length}/5</span>
@@ -609,12 +609,12 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
                   </label>
                 )}
                 {images.map((src, idx) => (
-                  <div key={idx} className="relative w-16 h-16 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+                  <div key={idx} className="relative w-16 h-16 rounded-xl overflow-hidden border border-[var(--border-subtle)]">
                     <img src={src} alt="" className="w-full h-full object-cover" />
                     <button
                       type="button"
                       onClick={() => setImages((prev) => prev.filter((_, i) => i !== idx))}
-                      className="absolute top-0.5 right-0.5 p-1 rounded-md bg-slate-950/75 text-white cursor-pointer"
+                      className="absolute top-0.5 right-0.5 p-1 rounded-md bg-[var(--bg-canvas)]/75 text-white cursor-pointer"
                     >
                       <Trash2 className="w-3 h-3" />
                     </button>
@@ -627,13 +627,13 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
 
         {step === 4 && (
           <div className="space-y-4">
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 space-y-2 text-sm">
-              <div className="text-xs text-slate-500">
+            <div className="rounded-xl bg-[var(--surface-2)] p-4 space-y-2 text-sm">
+              <div className="text-xs text-[var(--text-muted)]">
                 {activeCategory ? t(activeCategory.name_key) : ''} · {subcategory}
               </div>
               <div className="font-bold text-base">{title || '—'}</div>
-              <div className="text-slate-600 dark:text-slate-300">{description || '—'}</div>
-              <div className="text-xs font-mono-tabular text-slate-500">
+              <div className="text-[var(--text-secondary)]">{description || '—'}</div>
+              <div className="text-xs font-mono-tabular text-[var(--text-muted)]">
                 {address} ({lat.toFixed(4)}, {lng.toFixed(4)})
               </div>
             </div>
@@ -651,12 +651,12 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
         )}
 
         {/* Navigation Footer */}
-        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
           <button
             type="button"
             disabled={step === 1}
             onClick={() => setStep((s) => (s > 1 ? ((s - 1) as 1 | 2 | 3 | 4) : s))}
-            className="min-h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold disabled:opacity-40 cursor-pointer"
+            className="min-h-11 px-4 rounded-xl border border-[var(--border-subtle)] text-sm font-semibold disabled:opacity-40 cursor-pointer"
           >
             {t('wizard.back')}
           </button>
@@ -665,7 +665,7 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
             <button
               type="button"
               onClick={() => setStep((s) => (s < 4 ? ((s + 1) as 1 | 2 | 3 | 4) : s))}
-              className="min-h-11 px-5 rounded-xl bg-[#0F3D5E] hover:bg-[#134e78] text-white text-sm font-semibold cursor-pointer"
+              className="min-h-11 px-5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold cursor-pointer"
             >
               {t('wizard.next')}
             </button>
@@ -674,7 +674,7 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
               type="button"
               disabled={submitting}
               onClick={() => handleSubmit()}
-              className="min-h-11 px-5 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-11 px-5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary)] disabled:opacity-50 text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               {t('wizard.submit')}
@@ -686,11 +686,11 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
       {/* Offline Saved Drafts */}
       {drafts.length > 0 && (
         <div className="surface-card p-4 space-y-2">
-          <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
             {t('wizard.save_draft')} ({drafts.length})
           </div>
           {drafts.map((d) => (
-            <div key={d.id} className="flex items-center justify-between gap-2 text-xs py-1.5 border-t border-slate-100 dark:border-slate-800">
+            <div key={d.id} className="flex items-center justify-between gap-2 text-xs py-1.5 border-t border-[var(--border-subtle)]">
               <span className="truncate font-medium">{d.title}</span>
               <div className="flex items-center gap-2">
                 <button
@@ -704,7 +704,7 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
                     setAddress(d.address);
                     setStep(4);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-semibold cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[var(--accent-primary)] text-white font-semibold cursor-pointer"
                 >
                   {t('wizard.submit')}
                 </button>
@@ -714,7 +714,7 @@ export const FileComplaintWizard: React.FC<FileComplaintWizardProps> = ({
                     removeOfflineDraft(d.id);
                     setDrafts(getOfflineDrafts());
                   }}
-                  className="p-1 text-rose-500 cursor-pointer"
+                  className="p-1 text-[var(--status-danger)] cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

@@ -4,6 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <title>NagarSeva — Civic Services &amp; Water Crisis Platform</title>
+    <script>
+      (function () {
+        try {
+          var osTheme = localStorage.getItem('nagarseva_os_theme') || 'apple-glass';
+          var validThemes = ['apple-glass', 'material-you', 'windows-fluent', 'samsung-oneui', 'oneplus-oxygen'];
+          if (validThemes.indexOf(osTheme) === -1) osTheme = 'apple-glass';
+          var modePref = localStorage.getItem('nagarseva_theme') || 'light';
+          var isDark = modePref === 'dark' || (modePref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.dataset.theme = osTheme;
+          root.dataset.mode = isDark ? 'dark' : 'light';
+          if (isDark) root.classList.add('dark');
+          else root.classList.remove('dark');
+        } catch (e) {}
+      })();
+    </script>
     <meta
       name="description"
       content="Citizen-first municipal complaint resolution, proof-based closure, smart water tanker batching, and crisis mapping in 8 Indian languages."
@@ -25,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Press+Start+2P&family=VT323&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
